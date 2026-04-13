@@ -8,6 +8,7 @@
 
 A Chromium extension that passively intercepts PDF delivery from `elearning.paruluniversity.ac.in` and makes them downloadable. No buttons to click, no scanning, no manual steps.
 
+it works for all chromium based browser
 ---
 
 ## Table of Contents
