@@ -5,6 +5,10 @@ format follows [keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+- Added a standalone Chrome example for saving individual classroom PDFs or a selection from one topic.
+
 ## [3.2.0]
 
 - Ported PDF processing, capture lists, and popup behavior to Rust and WebAssembly.

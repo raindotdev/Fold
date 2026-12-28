@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "UniPDF • Parul University",
+  "version": "1.1.0",
+  "description": "Save selected study PDFs from the current Parul University classroom topic.",
+  "permissions": ["downloads"],
+  "action": {"default_popup": "popup.html", "default_title": "UniPDF"},
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{
+    "matches": ["https://elearning.paruluniversity.ac.in/*"],
+    "js": ["rules.js", "content.js"]
+  }]
+}

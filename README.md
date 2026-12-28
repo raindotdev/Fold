@@ -38,6 +38,10 @@ npm run package
 
 Run `npm run build -- firefox` to build a single target. Run `npm run package -- chromium` to package a single target.
 
+## Chrome extension boilerplate
+
+[UniPDF](examples/unipdf) is a standalone Manifest V3 example for the classroom topic list and PDF viewer. Load the folder directly in Chrome. It uses plain JavaScript and is excluded from the zzz release packages.
+
 ## Project layout
 
 - `src/manifest.json` defines shared metadata and host permissions.

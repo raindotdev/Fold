@@ -1,0 +1,86 @@
+importScripts('rules.js');
+const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+let job = null;
+const fail = message => { throw new Error(message); };
+async function send(tab, message) {
+  const answer = await chrome.tabs.sendMessage(tab,message).catch(() => null);
+  if (!answer) fail('Refresh the classroom tab and reopen UniPDF.');
+  if (answer.error) fail(answer.error);
+  return answer;
+}
+async function save(url, filename) {
+  if (!allowedPDF(url)) fail('Unapproved file address. Queue stopped.');
+  const id = await chrome.downloads.download({url, filename, conflictAction:'uniquify', saveAs:false})
+    .catch(() => fail('Chrome refused the download. Check Downloads.'));
+  for (;;) {
+    const [item] = await chrome.downloads.search({id});
+    if (!item) fail('Download disappeared. Check Chrome Downloads.');
+    if (item.state === 'interrupted') fail('Download interrupted · ' + (item.error || 'Unknown error'));
+    if ((item.finalUrl && item.finalUrl !== url) || (item.mime && !['application/pdf','application/octet-stream'].includes(item.mime))) {
+      if (item.state === 'in_progress') await chrome.downloads.cancel(id).catch(()=>{});
+      fail('Unexpected redirect or file type. Check Chrome Downloads before opening.');
+    }
+    if (item.state === 'complete') {
+      if (item.fileSize === 0) fail('Empty file. Check Chrome Downloads.');
+      return;
+    }
+    await wait(750);
+  }
+}
+async function run(j) {
+  // Keep the MV3 worker awake while waiting for a slow viewer response.
+  const timer = setInterval(()=>chrome.runtime.getPlatformInfo(),20000);
+  try {
+    let page = await send(j.tab,{type:'scan'});
+    if (page.viewer) {
+      if (page.current !== j.titles[0] || page.topic !== j.topic || page.subject !== j.subject)
+        fail('Viewer changed. Refresh UniPDF.');
+      await send(j.tab,{type:'back',subject:j.subject,topic:j.topic,title:page.current});
+      page = await send(j.tab,{type:'scan'});
+    }
+    if (!j.subject || !j.topic || page.subject !== j.subject || page.topic !== j.topic ||
+        j.titles.some(t => page.titles.filter(v=>v===t).length !== 1))
+      fail('Missing or duplicate titles, or topic changed. Refresh the list.');
+    const seen = new Set();
+    for (const title of j.titles) {
+      if (j.stop) break;
+      j.current = title;
+      j.phase = 'Opening';
+      const info = {title,subject:j.subject,topic:j.topic};
+      const {url} = await send(j.tab,{...info,type:'resolve'});
+      if (!j.stop) {
+        if (seen.has(url)) fail('Two selections resolved to the same PDF. Check the topic.');
+        seen.add(url);
+        j.phase = 'Saving';
+        await save(url,savePath(j.subject,title));
+        j.done++;
+      }
+      j.phase = 'Returning to topic';
+      await send(j.tab,{...info,type:'back'});
+      if (!j.stop && j.done < j.titles.length) {
+        j.phase = 'Waiting';
+        await wait(1000 + Math.random()*1000);
+      }
+    }
+    j.phase = j.stop ? 'Stopped' : 'Complete';
+    j.current = '';
+  } catch (e) {
+    j.phase = 'Stopped';
+    j.error = e.message;
+  } finally {
+    clearInterval(timer);
+    j.running = false;
+    chrome.action.setBadgeBackgroundColor({color:j.error?'#a93427':'#137568'});
+    chrome.action.setBadgeText({text:j.error?'!':String(j.done)});
+  }
+}
+chrome.runtime.onMessage.addListener((m,s,reply)=>{
+  if (s.url !== chrome.runtime.getURL('popup.html')) return;
+  if (m.type === 'start' && !job?.running && m.titles?.length) {
+    job = {tab:m.tab, subject:m.subject, topic:m.topic, titles:m.titles, done:0, running:true, phase:'Checking'};
+    chrome.action.setBadgeText({text:'…'});
+    run(job);
+  }
+  if (m.type === 'stop' && job?.running) job.stop = true;
+  reply(job);
+});
