@@ -1,5 +1,12 @@
 # Andromeda changelog
 
+## [4.1.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.1.0)
+
+- Introduced a connected A icon and original network illustration.
+- Added automatic dark mode, grouped file rows and a dedicated current PDF card.
+- Added selection counts to the download button and a Deselect all action.
+- Kept the same download engine and permissions.
+
 ## [4.0.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.0.0)
 
 - Succeeded ZzZ with the Chrome classroom downloader developed as UniPDF.

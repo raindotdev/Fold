@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Andromeda • Parul University",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Save selected study PDFs from the current Parul University classroom topic.",
   "icons": {"16":"16.png","48":"48.png","128":"128.png"},
   "permissions": ["downloads"],

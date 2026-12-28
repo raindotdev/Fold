@@ -9,13 +9,13 @@ function boxes() { return [...$('files').querySelectorAll('input')]; }
 function selected() { return boxes().filter(b=>b.checked).map(b=>b.value); }
 function update() {
   const count=selected().length, total=boxes().length;
-  $('count').textContent=count+' of '+total;
-  $('all').checked=count===total && count>0;
-  $('all').indeterminate=count>0 && count<total;
+  $('count').textContent=count ? count+' of '+total+' selected' : total+(total===1?' PDF':' PDFs');
+  $('all').textContent=count===total?'Deselect all':'Select all';
+  $('action').textContent=count ? 'Download '+count+(count===1?' PDF':' PDFs') : 'Download selected';
   $('action').disabled=!count;
 }
 function showJob(j) {
-  $('show').hidden=true;
+  $('current').hidden=$('show').hidden=true;
   busy=j.running;
   $('list').hidden=true;
   $('refresh').disabled=busy;
@@ -35,7 +35,7 @@ function showJob(j) {
 }
 async function load(initial=false) {
   clearTimeout(timer);
-  $('show').hidden=true;
+  $('current').hidden=$('show').hidden=true;
   $('action').textContent='Download selected';
   $('action').disabled=true;
   $('list').hidden=$('bar').hidden=true;
@@ -49,23 +49,34 @@ async function load(initial=false) {
   $('topic').textContent=page.topic || '';
   if (page.viewer) {
     if (!page.current || !page.subject || !page.topic) return status('Wait for the PDF to load and refresh Andromeda.');
-    $('show').hidden=false;
+    $('current').hidden=$('show').hidden=false;
+    $('current').replaceChildren(fileTitle(page.current));
     $('action').textContent='Download this PDF';
     $('action').disabled=false;
-    return status(page.current+'\nAndromeda reopens the PDF to verify it, then returns to the topic.');
+    return status('Andromeda reopens the PDF to verify it, then returns to the topic.');
   }
   if (!page.subject || !page.topic || !page.titles?.length) return status('Open a subject and a topic with PDF files, then refresh.');
   for (const title of page.titles) {
     const label=document.createElement('label'), box=document.createElement('input');
     box.type='checkbox'; box.value=title;
-    label.append(box,document.createTextNode(title));
+    label.append(fileTitle(title),box);
     $('files').append(label);
   }
   $('list').hidden=false;
   status('Keep this topic open until downloads finish.');
   update();
 }
-$('all').onchange=()=>{for(const b of boxes()) b.checked=$('all').checked;update();};
+function fileTitle(name) {
+  const title=document.createElement('span');
+  title.className='title';
+  title.textContent=name;
+  return title;
+}
+$('all').onclick=()=>{
+  const select=selected().length!==boxes().length;
+  for(const b of boxes()) b.checked=select;
+  update();
+};
 $('files').onchange=update;
 $('refresh').onclick=()=>load();
 $('action').onclick=async()=>{

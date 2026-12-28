@@ -1,37 +1,54 @@
-:root{--ink:#19152c;--paper:#fff9e9;--gold:#ffce43;--red:#bea2ff;--line:2px solid var(--ink)}
-*{box-sizing:border-box}
-body{margin:0;width:392px;color:var(--ink);background:var(--paper);font:14px/1.4 Arial,sans-serif}
-header,label,.mast{display:flex;align-items:center}
-header{padding:10px 18px;gap:9px;background:#c9b4ff}
-.brand{font:italic 900 33px/.95 Georgia,serif;letter-spacing:-1.6px;padding-right:5px}
-#topic,#count{font:bold 11px/1.4 monospace;letter-spacing:1px;text-transform:uppercase}
-button{cursor:pointer;color:inherit;border:var(--line);font:700 14px Arial,sans-serif;background:var(--paper);box-shadow:3px 3px var(--ink);padding:11px}
-button:hover:enabled{filter:brightness(.95)}
-button:active:enabled{transform:translate(3px,3px);box-shadow:none}
-button:disabled{cursor:default;background:#e5dfd1!important;color:#5c584e}
-button:focus-visible,input:focus-visible{outline:3px solid #094cc8;outline-offset:2px}
-#refresh{margin-left:auto;font-size:12px;padding:6px 10px;box-shadow:2px 2px}
-#refresh span{font:700 17px/1 Arial;vertical-align:middle}
-.frieze{height:14px;border-block:var(--line);background:repeat-x center url("key.svg")}
-main{padding:0 19px 21px}
-.mast{min-height:115px;gap:5px;justify-content:space-between;border-bottom:var(--line);margin-bottom:15px}
-.mast img{align-self:flex-end}
-.copy{min-width:0;overflow-wrap:anywhere;padding:13px 0}
-#topic:not(:empty){display:inline-block;background:var(--ink);color:var(--paper);padding:3px 7px;margin-bottom:6px;max-width:100%}
-h1{font:700 25px/1.04 Georgia,serif;letter-spacing:-.85px;margin:0}
-section{border:var(--line);box-shadow:3px 3px;background:#fffef8}
-label{gap:11px;cursor:pointer;padding:10px 12px;overflow-wrap:anywhere;font-weight:600}
-input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--ink)}
-.all{background:var(--gold);border-bottom:var(--line)}
-#count{margin-left:auto;letter-spacing:0}
-#files{max-height:164px;overflow:auto}
-#files label+label{border-top:1px solid #bdb8a9}
-#files label:hover,#files label:has(:checked){background:#fff0b6}
-p{white-space:pre-line;overflow-wrap:anywhere;margin:16px 0 12px;font-size:13px;max-height:88px;overflow:auto}
-p.error{color:#922810;font-weight:bold}
-#show,#action,progress{width:100%}
-#show,progress{margin-bottom:12px}
-#action{background:var(--red);font-size:16px;padding:13px;box-shadow:4px 4px var(--ink)}
-#action:active:enabled{box-shadow:none}
-progress{accent-color:var(--ink)}
-footer{background:var(--ink);color:#fff9e9;text-align:center;letter-spacing:1px;font:bold 10px/26px monospace}
+:root {
+  color-scheme: light dark;
+  --bg:#f3f4f8; --card:white; --text:#14151c; --muted:#626675;
+  --blue:#1748eb; --line:#e6e7ed; --ring:#c6cad5; --soft:#edf2ff;
+}
+@media(prefers-color-scheme:dark) {
+  :root { --bg:#101014; --card:#202126; --text:#fafaff; --muted:#b2b5c1;
+    --blue:#87acff; --line:#36383f; --ring:#656773; --soft:#263459 }
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { width:392px; margin:0; background:var(--bg); color:var(--text);
+  font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+header { display:flex; gap:10px; align-items:center; padding:17px 20px;
+  font-size:18px; letter-spacing:-.55px; font-weight:700; line-height:1.2 }
+small { display:block; font-size:12px; color:var(--muted); font-weight:400; letter-spacing:0; margin-top:2px }
+main { padding:0 16px 16px }
+button { font:inherit; font-weight:600; cursor:pointer; background:none; color:var(--blue); border:0; padding:0 }
+button:disabled { cursor:default; opacity:.55 }
+button:hover:enabled { filter:brightness(.91) }
+button:active:enabled { opacity:.72 }
+button:focus-visible,input:focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+#refresh { margin-left:auto; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--card) }
+.course { position:relative; isolation:isolate; overflow:hidden; border-radius:21px; color:white;
+  display:flex; flex-direction:column; justify-content:center; padding:18px 140px 18px 18px;
+  min-height:112px; background:linear-gradient(120deg,#185bfa,#1b1af2); overflow-wrap:anywhere }
+.course:after { content:""; position:absolute; z-index:-1; inset:0 0 0 auto; width:151px;
+  background:url(network.svg) center right/cover no-repeat; mask-image:linear-gradient(90deg,transparent,black 26%) }
+h1 { margin:0; font-size:23px; font-weight:650; line-height:1.1; letter-spacing:-.75px }
+#topic:not(:empty) { margin-top:7px; color:#eef2ff; font-size:13px }
+.toolbar { display:flex; align-items:center; justify-content:space-between; padding:10px 5px 5px; font-size:13px }
+#count { font-weight:500; color:var(--muted) }
+#all { min-height:31px }
+#files,#current { background:var(--card); border-radius:17px; overflow:auto; max-height:202px }
+label,#current { display:flex; align-items:center; gap:11px; padding:0 14px; min-height:50px; cursor:pointer }
+label:hover { background:var(--soft) }
+label+label { border-top:1px solid var(--line) }
+#current { margin-top:16px; cursor:default }
+label:before,#current:before { content:"PDF"; flex:none; display:grid; place-items:center; color:#dc343c;
+  background:#ffebec; border-radius:7px; width:32px; height:34px; font:bold 11px Arial }
+.title { overflow-wrap:anywhere; padding:10px 0; font-weight:500; letter-spacing:-.15px }
+input { appearance:none; flex:none; margin:0 0 0 auto; width:21px; height:21px; border-radius:50%;
+  border:1.5px solid var(--ring); cursor:pointer; display:grid; place-items:center }
+input:checked { background:#2054fa; border-color:transparent }
+input:checked:after { content:""; width:9px; height:5px; transform:translateY(-1px) rotate(-45deg);
+  border:solid white; border-width:0 0 2px 2px }
+p { text-align:center; color:var(--muted); font-size:12px; margin:13px 6px; white-space:pre-line;
+  overflow-wrap:anywhere; max-height:72px; overflow:auto }
+p.error { color:light-dark(#b12329,#ff999e) }
+#action,#show { width:100%; border-radius:15px; height:47px; font-size:15px; letter-spacing:-.15px }
+#action { background:#2050f5; color:white }
+#action:disabled { background:var(--card); color:var(--muted); opacity:1 }
+#show { margin-top:7px; height:35px; font-size:14px }
+progress { width:100%; accent-color:var(--blue); margin-bottom:12px; height:8px }

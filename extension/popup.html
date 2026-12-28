@@ -7,25 +7,24 @@
 </head>
 <body>
   <header>
-    <img src="48.png" width="41" height="41" alt=""><div class="brand">Andromeda</div>
-    <button id="refresh" title="Refresh list"><span aria-hidden="true">↻</span> Refresh</button>
+    <img src="128.png" width="36" height="36" alt="">
+    <div>Andromeda<small>Parul University</small></div>
+    <button id="refresh" title="Refresh list" aria-label="Refresh list">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
+    </button>
   </header>
-  <div class="frieze"></div>
   <main>
-    <div class="mast">
-      <div class="copy"><div id="topic"></div><h1 id="subject">Study materials</h1></div>
-      <img src="temple.svg" alt="" width="142" height="111">
-    </div>
+    <div class="course"><h1 id="subject">Study materials</h1><div id="topic"></div></div>
     <section id="list" hidden>
-      <label class="all"><input id="all" type="checkbox">Select all <span id="count"></span></label>
+      <div class="toolbar"><span id="count"></span><button id="all">Select all</button></div>
       <div id="files"></div>
     </section>
+    <div id="current" hidden></div>
     <p id="status" role="status">Checking this tab…</p>
-    <button hidden id="show">Show all PDFs in topic</button>
     <progress hidden id="bar" aria-label="Files saved"></progress>
     <button id="action" disabled>Download selected</button>
+    <button hidden id="show">Show all PDFs in topic</button>
   </main>
-  <footer>✦ &nbsp; PARUL UNIVERSITY &nbsp; / &nbsp; PDF DOWNLOADER &nbsp; ✦</footer>
   <script src="popup.js"></script>
 </body>
 </html>

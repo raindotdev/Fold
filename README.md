@@ -1,19 +1,21 @@
-# Andromeda
+# <img src="extension/128.png" width="44" align="absmiddle" alt=""> Andromeda
 
 **A Chrome PDF downloader for Parul University classrooms.** Save the open PDF or choose a set from one topic. Andromeda uses your existing portal session and organizes files by subject.
 
-[**Download Andromeda 4.0.0 for Chrome**](https://github.com/raindotdev/ZzZ/releases/download/v4.0.0/Andromeda-v4.0.0-Chrome.zip) · [Latest release](https://github.com/raindotdev/ZzZ/releases/latest) · [Changelog](CHANGELOG.md)
+[**Download Andromeda 4.1.0 for Chrome**](https://github.com/raindotdev/ZzZ/releases/download/v4.1.0/Andromeda-v4.1.0-Chrome.zip) · [Latest release](https://github.com/raindotdev/ZzZ/releases/latest) · [Changelog](CHANGELOG.md)
 
 | Topic selection | Open PDF |
 | --- | --- |
 | ![Andromeda with two lecture notes selected](docs/list.png) | ![Andromeda showing the current PDF](docs/viewer.png) |
 
+Andromeda follows your system appearance. [Preview dark mode](docs/dark.png) or [explore the visual identity](docs/brand.md).
+
 ## Install or upgrade
 
 Andromeda 4 succeeds ZzZ 3 and incorporates the UniPDF prototype. This release targets desktop Chrome. The [previous cross-browser implementation](legacy/) is archived for reference.
 
-1. Disable any older ZzZ or UniPDF copy in `chrome://extensions`. If your toolbar already shows Andromeda 4.0.0, skip installation.
-2. Download the **Andromeda-v4.0.0-Chrome.zip** release asset. Extract it to a permanent folder.
+1. Disable any older ZzZ or UniPDF copy in `chrome://extensions`. If your toolbar already shows Andromeda 4.1.0, skip installation.
+2. Download the **Andromeda-v4.1.0-Chrome.zip** release asset. Extract it to a permanent folder.
 3. In `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the extracted folder containing `manifest.json`.
 4. Pin Andromeda and refresh existing classroom tabs. No build, remote debugging or additional sign-in is required.
 
@@ -21,7 +23,7 @@ For source installs, load [extension/](extension/) directly. Updates to unpacked
 
 ## Save your first PDF
 
-Open **My classrooms**, choose a subject, and open a Classwork topic. In the toolbar popup, tick individual PDFs or **Select all**, then **Download selected**. If a PDF is already open, use **Download this PDF** or **Show all PDFs in topic**.
+Open **My classrooms**, choose a subject, and open a Classwork topic. In the toolbar popup, tick individual PDFs or **Select all**, then the blue **Download** button showing the number of PDFs. If a PDF is already open, use **Download this PDF** or **Show all PDFs in topic**.
 
 Look in `Downloads/Uni/<subject>/` or press Ctrl+J. Existing downloads stay in place when upgrading. The old capture list does not transfer.
 

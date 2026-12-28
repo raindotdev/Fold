@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 const { version } = JSON.parse(readFileSync('extension/manifest.json'));
 const filename = `Andromeda-v${version}-Chrome.zip`;
 const files = [
-  'manifest.json', '16.png', '48.png', '128.png', 'temple.svg', 'key.svg',
+  'manifest.json', '16.png', '48.png', '128.png', 'network.svg',
   'popup.html', 'popup.css', 'popup.js', 'background.js', 'content.js', 'rules.js',
 ];
 mkdirSync('dist', { recursive: true });
