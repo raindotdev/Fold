@@ -2,29 +2,29 @@
 
 ## Unreleased
 
-- Removed the obsolete Rust and WebAssembly project from the active tree. [Historical source](https://github.com/raindotdev/ZzZ/tree/v4.3.0/legacy) remains available.
+- Removed the obsolete Rust and WebAssembly project from the active tree. [Historical source](https://github.com/raindotdev/Fold/tree/v4.3.0/legacy) remains available.
 - Clarified visible attribution for forks distributed under the Fold Attribution License.
-## [4.3.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.3.0)
+## [4.3.0](https://github.com/raindotdev/Fold/releases/tag/v4.3.0)
 
 - Packaged Fold for desktop Chromium browsers and tested unpacked installation in Chrome and Chromium.
 - Added the Made by Shashi credit and opt-in links to Instagram, LinkedIn and X.
 - Added the full brand kit, store artwork and privacy notice.
 - Introduced visible attribution terms for new Fold contributions. Prior licenses remain in effect.
 
-## [4.2.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.2.0)
+## [4.2.0](https://github.com/raindotdev/Fold/releases/tag/v4.2.0)
 
 - Renamed Andromeda to Fold and added a folded F mark, local typography, neutral themes and reduced-motion support.
 - Added original Word downloads from supported university Office embeds and mixed file selection. Open Word links once per page to identify them.
 - Kept the same permissions and CDN restriction.
 
-## [4.1.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.1.0)
+## [4.1.0](https://github.com/raindotdev/Fold/releases/tag/v4.1.0)
 
 - Introduced a connected A icon and original network illustration.
 - Added automatic dark mode, grouped file rows and a dedicated current PDF card.
 - Added selection counts to the download button and a Deselect all action.
 - Kept the same download engine and permissions.
 
-## [4.0.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.0.0)
+## [4.0.0](https://github.com/raindotdev/Fold/releases/tag/v4.0.0)
 
 - Succeeded ZzZ with the Chrome classroom downloader developed as UniPDF.
 - Added topic selection, direct viewer actions, serial downloads, progress and stop controls.

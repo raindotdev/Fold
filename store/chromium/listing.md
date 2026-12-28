@@ -15,6 +15,6 @@ Made by Shashi.
 - Downloads permission — Start user-selected downloads in subject folders, check their progress and report failure.
 - Portal content script — Identify supported files and operate the existing classroom viewer on the eLearning portal.
 - Remote code — None. All scripts, icons and fonts are bundled.
-- [Privacy policy](https://github.com/raindotdev/ZzZ/blob/main/docs/privacy.md)
-- [Support](https://github.com/raindotdev/ZzZ/issues)
+- [Privacy policy](https://github.com/raindotdev/Fold/blob/main/docs/privacy.md)
+- [Support](https://github.com/raindotdev/Fold/issues)
 - Screenshots use fictional course files. The listing requires publisher review and submission. Supply any required test access privately through the store dashboard.

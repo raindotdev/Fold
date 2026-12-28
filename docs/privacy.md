@@ -6,4 +6,4 @@ Fold keeps the active queue and recognized document titles in memory. It does no
 
 The three optional profile links open Instagram, LinkedIn or X in a new tab only when you click. No social widgets, tracking pixels or remote fonts load in the popup. Those sites apply their own privacy policies on navigation.
 
-Contact Shashi through [GitHub](https://github.com/raindotdev/ZzZ/issues). Do not post credentials, private documents, portal links or student details in public issues.
+Contact Shashi through [GitHub](https://github.com/raindotdev/Fold/issues). Do not post credentials, private documents, portal links or student details in public issues.

@@ -19,6 +19,6 @@ The F unfolds once on entry. File rows settle 22ms apart with a capped delay. A 
 
 ## Credit
 
-Fold — Made by Shashi. [Project](https://github.com/raindotdev/ZzZ) · [Instagram](https://www.instagram.com/kysez/) · [LinkedIn](https://www.linkedin.com/in/kysez/) · [X](https://x.com/raindotdev)
+Fold — Made by Shashi. [Project](https://github.com/raindotdev/Fold) · [Instagram](https://www.instagram.com/kysez/) · [LinkedIn](https://www.linkedin.com/in/kysez/) · [X](https://x.com/raindotdev)
 
 See the [attribution terms](../LICENSE) before distributing adaptations.
