@@ -1,4 +1,4 @@
-Fold Attribution License 1.0
+Fold Attribution License 1.1
 
 Fold — Made by Shashi.
 Copyright (c) 2026 Shashi (https://github.com/raindotdev)
@@ -7,7 +7,7 @@ https://github.com/raindotdev/ZzZ
 Scope
 
 These terms apply to Shashi's original contributions to Fold distributed
-under this license from version 4.3.0 onward, including code, interface
+under this license, including code, interface
 artwork, branding, documentation and promotional materials ("Covered Work").
 They apply only to rights that Shashi can license.
 
@@ -19,9 +19,13 @@ and sell the Covered Work, subject to the following conditions.
 1. Include this license and its copyright notice in copies and substantial
    portions of the Covered Work. Keep all applicable third-party notices.
 
-2. When you distribute or publicly display the Covered Work or a substantial
-   portion of it, including in a fork, recreation, adaptation or rebranded
-   version, give visible credit to the original creator. Use this credit:
+2. Attribution for forks and redistributions
+
+   Under this license, you may not distribute or publicly display a fork
+   containing the Covered Work or a substantial portion of it without
+   visibly crediting Shashi. This applies equally to renamed forks,
+   recreations, adaptations, rebranded versions and other redistributions
+   of the Covered Work or a substantial portion of it. Use this credit:
 
    Fold — Made by Shashi.
 
@@ -35,6 +39,10 @@ and sell the Covered Work, subject to the following conditions.
    rights to third-party names, logos or trademarks.
 
 Other rights
+
+This license does not limit rights granted independently by GitHub's
+Terms of Service, including the right to fork a public repository within
+GitHub. The conditions above apply when relying on this license.
 
 Earlier releases remain available under their original terms. Material
 already provided under the MIT License remains available under that license,

@@ -1,5 +1,9 @@
 # Fold changelog
 
+## Unreleased
+
+- Removed the obsolete Rust and WebAssembly project from the active tree. [Historical source](https://github.com/raindotdev/ZzZ/tree/v4.3.0/legacy) remains available.
+- Clarified visible attribution for forks distributed under the Fold Attribution License.
 ## [4.3.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.3.0)
 
 - Packaged Fold for desktop Chromium browsers and tested unpacked installation in Chrome and Chromium.

@@ -2,7 +2,9 @@
 
 Save PDFs and Word documents from your Parul University classroom for offline study. Choose one file or select several. Fold organizes them by subject in `Downloads/Uni/`.
 
-[**Download Fold for Chromium browsers**](https://github.com/raindotdev/ZzZ/releases/download/v4.3.0/Fold-v4.3.0-Chromium.zip) · Coming soon to the Chrome Web Store
+[**Download Fold for Chromium browsers**](https://github.com/raindotdev/ZzZ/releases/download/v4.3.0/Fold-v4.3.0-Chromium.zip) · [**Download the brand kit**](https://github.com/raindotdev/ZzZ/releases/download/v4.3.0/Fold-v4.3.0-Brand.zip)
+
+Coming soon to the Chrome Web Store
 
 ## Install
 
@@ -13,4 +15,6 @@ Save PDFs and Word documents from your Parul University classroom for offline st
 
 ---
 
-Fold is an independent project by [Shashi (@raindotdev)](https://github.com/raindotdev), distributed under the [Fold Attribution License](LICENSE). The original ZzZ project by [void1x](https://github.com/void1x) remains under the [MIT license](MIT-LICENSE.txt).
+**Fold — Made by Shashi.** [@raindotdev](https://github.com/raindotdev) · [Original project](https://github.com/raindotdev/ZzZ)
+
+Keep this credit visible when sharing a fork under the [Fold Attribution License](LICENSE). The original ZzZ project by [void1x](https://github.com/void1x) remains under the [MIT license](MIT-LICENSE.txt).
