@@ -10,3 +10,7 @@ Save PDFs and Word documents from your Parul University classroom for offline st
 2. Open your browser’s **Extensions** page, such as `chrome://extensions`, `edge://extensions` or `brave://extensions`.
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted folder containing `manifest.json`.
 4. Pin Fold, refresh your classroom tab and open a topic. For Word documents labeled **Link**, open the document once before selecting it in Fold.
+
+---
+
+Fold is an independent project by [Shashi (@raindotdev)](https://github.com/raindotdev), distributed under the [Fold Attribution License](LICENSE). The original ZzZ project by [void1x](https://github.com/void1x) remains under the [MIT license](MIT-LICENSE.txt).
