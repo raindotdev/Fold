@@ -2,6 +2,16 @@
 
 zzz lists PDFs you open on the Parul University e-learning portal. Open the toolbar popup to save one PDF or all captures for the current tab. Reopen a PDF on the portal when its link expires.
 
+## Screenshots
+
+| Course PDFs | Downloads |
+| --- | --- |
+| ![Three course PDFs captured in the current tab](store/chrome/01-course-pdfs.png) | ![One download started, with Download all available for the remaining PDFs](store/chrome/02-download.png) |
+| **Link expiry** | **Getting started** |
+| ![Time remaining for two PDFs and a reminder to reopen an expired link](store/chrome/03-expiry.png) | ![Empty popup explaining how to capture the first PDF](store/chrome/04-get-started.png) |
+
+## Browser support
+
 | Browser | Build | How to save |
 | --- | --- | --- |
 | Chrome, Edge, Brave, Opera, Vivaldi | `dist/chromium` | Download from the popup |
