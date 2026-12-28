@@ -21,7 +21,7 @@ For Safari, use the App Store Connect packager or run `xcrun safari-web-extensio
 1. Set the release version in `src/manifest.json`. Keep the Firefox add-on ID stable once you publish.
 2. Test the build on the browsers you list. Verify the signed PDF flow using a legitimate test account or authorized course fixture. Keep mobile store listings off until you test them.
 3. Publish [the privacy policy](privacy.md) at a public HTTPS URL and use that URL in store forms.
-4. Use the included 128 px icon where the store accepts it. Capture listing screenshots of the actual extension with sample PDFs and no student details. Follow each store's sizing and branding rules.
+4. For Chrome, upload the [128 px icon](../src/icons/icon128.png) and the [store images](https://github.com/raindotdev/ZzZ/tree/main/store/chrome). Add the four numbered screenshots in order. Use `promo-small.png` for the small tile and `promo-marquee.png` for the marquee.
 5. Give reviewers steps to open a PDF and test the popup. If the portal requires access, arrange a test account through the store's private review instructions.
 6. Upload the matching archive, complete required disclosures, and submit for review. [Chrome submission guide](https://developer.chrome.com/docs/webstore/prepare), [Edge submission guide](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension), and [Firefox submission guide](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/).
 
