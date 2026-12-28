@@ -9,4 +9,4 @@ Keep the Chrome extension in `extension/` self-contained. Use plain JavaScript, 
 
 The current release targets desktop browsers supporting Manifest V3, extension service workers, the downloads API and unpacked installation. Chrome and Chromium were tested. Edge, Brave, Opera and Vivaldi have not been individually verified. Publish the Chromium ZIP, brand kit and both checksums. The [Chrome Web Store assets](store/chromium/) are drafts until submitted and approved.
 
-Read [LICENSE](LICENSE) for credit requirements. Keep the upstream [MIT notice](MIT-LICENSE.txt) and [DM Sans license](extension/OFL.txt) in distributed packages.
+Read [LICENSE](LICENSE) for credit requirements. Keep the original ZzZ [MIT notice](MIT-LICENSE.txt) and [DM Sans license](extension/OFL.txt) in distributed packages.

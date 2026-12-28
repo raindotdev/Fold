@@ -26,6 +26,6 @@ Coming soon to the Chrome Web Store
 
 ---
 
-**Fold — Made by Shashi.** [@raindotdev](https://github.com/raindotdev) · [Original project](https://github.com/raindotdev/ZzZ)
+**Fold — Made by Shashi.** [@raindotdev](https://github.com/raindotdev)
 
-Keep this credit visible when sharing a fork under the [Fold Attribution License](LICENSE). The original ZzZ project by [void1x](https://github.com/void1x) remains under the [MIT license](MIT-LICENSE.txt).
+Keep this credit visible when sharing a fork under the [Fold Attribution License](LICENSE).
