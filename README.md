@@ -2,7 +2,7 @@
 
 Save PDFs and Word documents from your Parul University classroom for offline study. Choose one file or select several. Fold organizes them by subject in `Downloads/Uni/`.
 
-[**Download Fold for Chromium browsers**](https://github.com/raindotdev/ZzZ/releases/download/v4.3.0/Fold-v4.3.0-Chromium.zip) · [**Download the brand kit**](https://github.com/raindotdev/ZzZ/releases/download/v4.3.0/Fold-v4.3.0-Brand.zip)
+[**Download Fold for Chromium browsers**](https://github.com/raindotdev/ZzZ/releases/download/v4.3.0/Fold-v4.3.0-Chromium.zip)
 
 Coming soon to the Chrome Web Store
 
@@ -12,6 +12,17 @@ Coming soon to the Chrome Web Store
 2. Open your browser’s **Extensions** page, such as `chrome://extensions`, `edge://extensions` or `brave://extensions`.
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted folder containing `manifest.json`.
 4. Pin Fold, refresh your classroom tab and open a topic. For Word documents labeled **Link**, open the document once before selecting it in Fold.
+
+## Brand kit
+
+![Fold wordmark and folded F logo in cobalt blue](store/chromium/marquee.png)
+
+| Light mode · File selection | Dark mode | Word viewer |
+| :---: | :---: | :---: |
+| ![Fold selection animation](docs/preview.gif) | ![Fold in dark mode](docs/dark.png) | ![Fold with a Word file open](docs/word-viewer.png) |
+
+**Colors** &nbsp; Cobalt `#164BFF` · Ink `#171717` · Paper `#FFFFFF`<br>
+**Typography** &nbsp; Zed when installed, with DM Sans bundled
 
 ---
 
