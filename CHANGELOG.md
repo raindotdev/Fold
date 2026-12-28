@@ -1,4 +1,10 @@
-# Andromeda changelog
+# Fold changelog
+
+## [4.2.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.2.0)
+
+- Renamed Andromeda to Fold and added a folded F mark, local typography, neutral themes and reduced-motion support.
+- Added original Word downloads from supported university Office embeds and mixed file selection. Open Word links once per page to identify them.
+- Kept the same permissions and CDN restriction.
 
 ## [4.1.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.1.0)
 

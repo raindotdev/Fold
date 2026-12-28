@@ -4,19 +4,19 @@ let job = null;
 const fail = message => { throw new Error(message); };
 async function send(tab, message) {
   const answer = await chrome.tabs.sendMessage(tab,message).catch(() => null);
-  if (!answer) fail('Refresh the classroom tab and reopen Andromeda.');
+  if (!answer) fail('Refresh the classroom tab and reopen Fold.');
   if (answer.error) fail(answer.error);
   return answer;
 }
 async function save(url, filename) {
-  if (!allowedPDF(url)) fail('Unapproved file address. Queue stopped.');
+  if (!allowedSource(url) || fileType(url)!==fileType(filename)) fail('Unapproved file address. Queue stopped.');
   const id = await chrome.downloads.download({url, filename, conflictAction:'uniquify', saveAs:false})
     .catch(() => fail('Chrome refused the download. Check Downloads.'));
   for (;;) {
     const [item] = await chrome.downloads.search({id});
     if (!item) fail('Download disappeared. Check Chrome Downloads.');
     if (item.state === 'interrupted') fail('Download interrupted · ' + (item.error || 'Unknown error'));
-    if ((item.finalUrl && item.finalUrl !== url) || (item.mime && !['application/pdf','application/octet-stream'].includes(item.mime))) {
+    if ((item.finalUrl && item.finalUrl !== url) || !validMime(fileType(filename),item.mime)) {
       if (item.state === 'in_progress') await chrome.downloads.cancel(id).catch(()=>{});
       fail('Unexpected redirect or file type. Check Chrome Downloads before opening.');
     }
@@ -34,7 +34,16 @@ async function run(j) {
     let page = await send(j.tab,{type:'scan'});
     if (page.viewer) {
       if (page.current !== j.titles[0] || page.topic !== j.topic || page.subject !== j.subject)
-        fail('Viewer changed. Refresh Andromeda.');
+        fail('Viewer changed. Refresh Fold.');
+      if (fileType(page.current)!=='pdf' && j.titles.length===1) {
+        const {url}=await send(j.tab,{type:'currentWord',title:page.current,subject:j.subject,topic:j.topic});
+        if (j.stop) { j.phase='Stopped'; return; }
+        j.phase='Saving';
+        await save(url,savePath(j.subject,page.current));
+        j.done=1;
+        j.phase='Complete';
+        return;
+      }
       await send(j.tab,{type:'back',subject:j.subject,topic:j.topic,title:page.current});
       page = await send(j.tab,{type:'scan'});
     }
@@ -49,7 +58,7 @@ async function run(j) {
       const info = {title,subject:j.subject,topic:j.topic};
       const {url} = await send(j.tab,{...info,type:'resolve'});
       if (!j.stop) {
-        if (seen.has(url)) fail('Two selections resolved to the same PDF. Check the topic.');
+        if (seen.has(url)) fail('Two selections resolved to the same file. Check the topic.');
         seen.add(url);
         j.phase = 'Saving';
         await save(url,savePath(j.subject,title));

@@ -4,9 +4,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const { version } = JSON.parse(readFileSync('extension/manifest.json'));
-const filename = `Andromeda-v${version}-Chrome.zip`;
+const filename = `Fold-v${version}-Chrome.zip`;
 const files = [
-  'manifest.json', '16.png', '48.png', '128.png', 'network.svg',
+  'manifest.json', '16.png', '48.png', '128.png', 'DMSans.ttf', 'OFL.txt',
   'popup.html', 'popup.css', 'popup.js', 'background.js', 'content.js', 'rules.js',
 ];
 mkdirSync('dist', { recursive: true });

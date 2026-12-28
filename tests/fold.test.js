@@ -36,7 +36,7 @@ function fixture({ viewer = false, denied = false } = {}) {
   return { context, events, downloads, delays, job };
 }
 
-test('Andromeda limits permissions, file addresses and paths', () => {
+test('Fold limits permissions, file addresses and paths', () => {
   const manifest = JSON.parse(read('manifest.json'));
   assert.equal(manifest.manifest_version, 3);
   assert.deepEqual(manifest.permissions, ['downloads']);
@@ -48,7 +48,7 @@ test('Andromeda limits permissions, file addresses and paths', () => {
   assert.equal(context.savePath('../Math', 'CON.pdf'), 'Uni/_Math/_CON.pdf');
 });
 
-test('Andromeda saves files sequentially with a delay', async () => {
+test('Fold saves files sequentially with a delay', async () => {
   const { context, events, downloads, delays, job } = fixture();
   await context.run(job);
   assert.equal(job.done, 2);
@@ -58,11 +58,42 @@ test('Andromeda saves files sequentially with a delay', async () => {
   assert.ok(delays[0] >= 1000 && delays[0] <= 2000);
 });
 
-test('Andromeda reopens the selected viewer file and stops on access denial', async () => {
+test('Fold reopens the selected viewer file and stops on access denial', async () => {
   const { context, events, downloads, job } = fixture({ viewer: true, denied: true });
   await context.run(job);
   assert.deepEqual(events, ['scan', 'back', 'scan', 'resolve']);
   assert.equal(downloads.length, 1);
   assert.match(job.error, /FORBIDDEN/);
   assert.equal(job.done, 0);
+});
+
+test('Fold accepts unsigned Word originals inside verified Office embeds only', () => {
+  const {context:c} = fixture();
+  const wrap = file => 'https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(file);
+  for (const type of ['doc','docx']) {
+    const src=cdn+'Study%20notes.'+type;
+    assert.equal(c.wordSource(wrap(src)),src);
+    assert.equal(c.savePath('Class', 'Week:1.'+type), 'Uni/Class/Week_1.'+type);
+    assert.equal(c.wordSource(wrap(src+'?x=1')),undefined);
+    assert.equal(c.wordSource(wrap(src).replace('.live.com','.live.com.example')),undefined);
+    assert.equal(c.validMime(type,'text/html'),false);
+  }
+  assert.equal(c.wordSource(wrap('https://example.org/x.docx')),undefined);
+  assert.equal(c.wordSource(wrap(cdn+'x.docm')),undefined);
+  assert.equal(c.wordSource(wrap(cdn+'x.pdf')),undefined);
+});
+
+test('Word viewer saves the original without reopening an external viewer', async () => {
+  const {context:c, job, downloads} = fixture();
+  job.titles=['Worksheet.docx'];
+  c.chrome.tabs.sendMessage=async (_,m) => {
+    if(m.type==='scan') return {...job,viewer:true,current:job.titles[0]};
+    assert.equal(m.type,'currentWord');
+    return {url:cdn+'weekly.docx'};
+  };
+  c.chrome.downloads.search=async()=>[{state:'complete',mime:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',fileSize:6000}];
+  await c.run(job);
+  assert.equal(job.done,1);
+  assert.equal(downloads[0].filename,'Uni/A_B/Worksheet.docx');
+  await assert.rejects(c.save(cdn+'x.pdf','Uni/Test/x.docx'));
 });

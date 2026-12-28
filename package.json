@@ -1,6 +1,6 @@
 {
-  "name": "andromeda-pdf",
-  "version": "4.1.0",
+  "name": "fold-documents",
+  "version": "4.2.0",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,8 +1,14 @@
 const portalOrigin = 'https://elearning.paruluniversity.ac.in';
 const cdnOrigin = 'https://edorer-elearning-parul-c5bfac.sgp1.cdn.digitaloceanspaces.com';
+function fileType(name) {
+  return /\.(pdf|docx?)$/i.exec(name)?.[1].toLowerCase();
+}
 function allowedPDF(value) {
+  return fileType(value)==='pdf' && allowedSource(value);
+}
+function allowedSource(value) {
   if (typeof value !== 'string' || !value.startsWith(cdnOrigin + '/') ||
-      !/\.pdf$/i.test(value) || /[?#\\\s\x00-\x1f]/.test(value)) return false;
+      !fileType(value) || /[?#\\\s\x00-\x1f]/.test(value)) return false;
   try {
     const url = new URL(value);
     return url.origin === cdnOrigin && url.href === value && !url.username && !url.password;
@@ -16,5 +22,25 @@ function cleanName(value, limit) {
   return name || 'Untitled';
 }
 function savePath(subject, title) {
-  return 'Uni/' + cleanName(subject, 45) + '/' + cleanName(title.replace(/\.pdf$/i,''), 60) + '.pdf';
+  const type = fileType(title);
+  if (!type) throw new Error('Unsupported file type.');
+  return 'Uni/' + cleanName(subject, 45) + '/' + cleanName(title.slice(0,-type.length-1), 60) + '.' + type;
+}
+function wordSource(src) {
+  try {
+    const frame = new URL(src);
+    if (frame.origin !== 'https://view.officeapps.live.com' ||
+        frame.pathname !== '/op/embed.aspx' || frame.searchParams.size !== 1 ||
+        frame.username || frame.password || frame.hash) return;
+    const file = frame.searchParams.get('src');
+    if (allowedSource(file) && fileType(file) !== 'pdf') return file;
+  } catch { return; }
+}
+function validMime(type, mime) {
+  const expected = {
+    pdf:'application/pdf',
+    doc:'application/msword',
+    docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  };
+  return !mime || mime === 'application/octet-stream' || mime === expected[type];
 }

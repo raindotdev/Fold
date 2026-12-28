@@ -9,13 +9,14 @@ function boxes() { return [...$('files').querySelectorAll('input')]; }
 function selected() { return boxes().filter(b=>b.checked).map(b=>b.value); }
 function update() {
   const count=selected().length, total=boxes().length;
-  $('count').textContent=count ? count+' of '+total+' selected' : total+(total===1?' PDF':' PDFs');
+  $('count').textContent=count ? count+' of '+total+' selected' : total+(total===1?' file':' files');
   $('all').textContent=count===total?'Deselect all':'Select all';
-  $('action').textContent=count ? 'Download '+count+(count===1?' PDF':' PDFs') : 'Download selected';
+  $('action').textContent=count ? 'Download '+count+(count===1?' file':' files') : 'Download selected';
   $('action').disabled=!count;
 }
 function showJob(j) {
   $('current').hidden=$('show').hidden=true;
+  $('action').classList.remove('download');
   busy=j.running;
   $('list').hidden=true;
   $('refresh').disabled=busy;
@@ -36,6 +37,7 @@ function showJob(j) {
 async function load(initial=false) {
   clearTimeout(timer);
   $('current').hidden=$('show').hidden=true;
+  $('action').classList.add('download');
   $('action').textContent='Download selected';
   $('action').disabled=true;
   $('list').hidden=$('bar').hidden=true;
@@ -48,22 +50,24 @@ async function load(initial=false) {
   $('subject').textContent=page.subject || 'Study materials';
   $('topic').textContent=page.topic || '';
   if (page.viewer) {
-    if (!page.current || !page.subject || !page.topic) return status('Wait for the PDF to load and refresh Andromeda.');
+    if (!page.current || !page.subject || !page.topic) return status('Wait for the viewer to load. Fold supports PDFs and original Word files on the university CDN.');
     $('current').hidden=$('show').hidden=false;
     $('current').replaceChildren(fileTitle(page.current));
-    $('action').textContent='Download this PDF';
+    const word=/\.docx?$/i.test(page.current);
+    $('action').textContent=word?'Download Word file':'Download this PDF';
     $('action').disabled=false;
-    return status('Andromeda reopens the PDF to verify it, then returns to the topic.');
+    return status(word?'Save the original Word document.':'Fold reopens the PDF to verify it, then returns to the topic.');
   }
-  if (!page.subject || !page.topic || !page.titles?.length) return status('Open a subject and a topic with PDF files, then refresh.');
+  if (!page.subject || !page.topic || !page.titles?.length) return status(page.links?'Open the Word link in the portal, then open Fold to download it.':'Open a topic with PDFs or a Word document, then refresh.');
   for (const title of page.titles) {
     const label=document.createElement('label'), box=document.createElement('input');
+    label.style.setProperty('--delay',Math.min(5,$('files').childElementCount)*22+'ms');
     box.type='checkbox'; box.value=title;
     label.append(fileTitle(title),box);
     $('files').append(label);
   }
   $('list').hidden=false;
-  status('Keep this topic open until downloads finish.');
+  status(page.links?'Open Word links once in the portal to include them here.':'Keep this topic open until downloads finish.');
   update();
 }
 function fileTitle(name) {
@@ -78,7 +82,11 @@ $('all').onclick=()=>{
   update();
 };
 $('files').onchange=update;
-$('refresh').onclick=()=>load();
+$('refresh').onclick=()=>{
+  $('refresh').classList.add('spinning');
+  load();
+};
+$('refresh').onanimationend=()=>$('refresh').classList.remove('spinning');
 $('action').onclick=async()=>{
   if (busy) return ask('stop');
   if (!$('bar').hidden) return load();

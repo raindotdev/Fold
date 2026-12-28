@@ -1,16 +1,11 @@
-# Andromeda visual identity
+# Fold
 
-<img src="../extension/128.png" width="96" alt="Three white nodes forming an A on blue">
+<img src="../extension/128.png" width="96" alt="Folded F on blue">
 
-The three connected nodes form an A that stays legible in the Chrome toolbar. Use the [vector mark](icon.svg) for large formats. Use the supplied PNG sizes for Chrome.
+Use the [vector F](icon.svg) on the cobalt square (#164BFF). Keep its internal folds visible. Use the PNG sizes in the extension for the Chrome toolbar.
 
-The [network illustration](../extension/network.svg) connects people across the course header. Keep it on a blue surface with a clear margin around the course name.
+The popup uses a neutral surface, fine dividers and a high-contrast action button. Course titles use 25px type, filenames 14px and supporting labels 12–13px. Fold looks for locally installed Zed family names and otherwise uses the bundled DM Sans variable font under the SIL Open Font License. No commercial font files are included.
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| Primary action | #2050F5 | #2050F5 |
-| Canvas | #F3F4F8 | #101014 |
-| Grouped rows | #FFFFFF | #202126 |
-| Text | #14151C | #FAFAFF |
+[Motion preview](preview.gif) · [Light appearance](list.png) · [Dark appearance](dark.png)
 
-Use the system sans serif, 23px course titles, 14px filenames and 12px supporting text. File selection uses a checkmark and a count so color is never the only indicator.
+The F unfolds once on entry. File rows settle 22ms apart with a capped delay. A short check animation confirms selection. The system reduced-motion preference disables all these effects.

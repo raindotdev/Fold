@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Andromeda</title>
+  <title>Fold</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
-    <img src="128.png" width="36" height="36" alt="">
-    <div>Andromeda<small>Parul University</small></div>
+    <svg xmlns="http://www.w3.org/2000/svg" class="mark" aria-hidden="true" width="30" height="30" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="31" fill="#164bff"/>
+<path fill="#a9c6ff" d="M29 28 62 54v33l-33 20Z"/>
+<path fill="#fff" d="M29 28h76L85 54H29ZM29 62h58L67 86H29Z"/>
+<path fill="#0b268e" d="M29 54h33v8Z"/>
+</svg>
+    <div>Fold</div>
     <button id="refresh" title="Refresh list" aria-label="Refresh list">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
     </button>
@@ -23,7 +28,7 @@
     <p id="status" role="status">Checking this tab…</p>
     <progress hidden id="bar" aria-label="Files saved"></progress>
     <button id="action" disabled>Download selected</button>
-    <button hidden id="show">Show all PDFs in topic</button>
+    <button hidden id="show">Show all files in topic</button>
   </main>
   <script src="popup.js"></script>
 </body>
