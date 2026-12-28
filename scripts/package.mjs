@@ -4,14 +4,21 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const { version } = JSON.parse(readFileSync('extension/manifest.json'));
-const filename = `Fold-v${version}-Chrome.zip`;
 const files = [
-  'manifest.json', '16.png', '48.png', '128.png', 'DMSans.ttf', 'OFL.txt',
+  'manifest.json', '16.png', '32.png', '48.png', '128.png', 'DMSans.ttf', 'OFL.txt',
   'popup.html', 'popup.css', 'popup.js', 'background.js', 'content.js', 'rules.js',
 ];
 mkdirSync('dist', { recursive: true });
-const archive = execFileSync('zip', ['-Xq', '-', ...files], { cwd: 'extension' });
-const hash = createHash('sha256').update(archive).digest('hex');
-writeFileSync(resolve('dist', filename), archive);
-writeFileSync(resolve('dist', filename + '.sha256'), hash + '  ' + filename + '\n');
-console.log(filename, hash);
+
+function bundle(kind, paths, flat = false) {
+  const name = `Fold-v${version}-${kind}.zip`;
+  const archive = execFileSync('zip', [flat ? '-Xjq' : '-Xrq', '-', ...paths,
+    'LICENSE', 'MIT-LICENSE.txt'], { maxBuffer: 32 * 1024 * 1024 });
+  const hash = createHash('sha256').update(archive).digest('hex');
+  writeFileSync(resolve('dist', name), archive);
+  writeFileSync(resolve('dist', name + '.sha256'), hash + '  ' + name + '\n');
+  console.log(name, hash);
+}
+bundle('Chromium', files.map(file => 'extension/' + file), true);
+bundle('Brand', ['docs', 'store', 'extension/16.png', 'extension/32.png',
+  'extension/48.png', 'extension/128.png', 'extension/DMSans.ttf', 'extension/OFL.txt']);

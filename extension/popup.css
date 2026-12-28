@@ -69,3 +69,14 @@ progress{width:100%;accent-color:var(--ink);margin-bottom:10px}
   @keyframes confirm{0%{transform:scale(.76)}55%{transform:scale(1.1)}}
   @keyframes land{35%{transform:translateY(2px)}70%{transform:translateY(-1px)}}
 }
+body{max-height:600px;overflow-y:auto}
+footer,footer nav,footer a{display:flex;align-items:center}
+footer{border-top:1px solid var(--border);padding:8px 11px 8px 19px;color:var(--muted);font-size:12px;justify-content:space-between}
+footer b{font-weight:550;color:var(--ink)}
+footer a{width:34px;height:34px;justify-content:center;border-radius:9px;color:inherit}
+footer svg{height:18px;width:18px}
+footer a:hover,footer a:focus-visible{background:var(--hover);color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+  footer a{transition:color 140ms,background 140ms,transform 160ms var(--ease)}
+  footer a:active{transform:scale(.92)}
+}

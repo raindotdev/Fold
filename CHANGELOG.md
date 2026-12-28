@@ -1,5 +1,12 @@
 # Fold changelog
 
+## [4.3.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.3.0)
+
+- Packaged Fold for desktop Chromium browsers and tested unpacked installation in Chrome and Chromium.
+- Added the Made by Shashi credit and opt-in links to Instagram, LinkedIn and X.
+- Added the full brand kit, store artwork and privacy notice.
+- Introduced visible attribution terms for new Fold contributions. Prior licenses remain in effect.
+
 ## [4.2.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.2.0)
 
 - Renamed Andromeda to Fold and added a folded F mark, local typography, neutral themes and reduced-motion support.

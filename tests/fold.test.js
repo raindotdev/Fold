@@ -97,3 +97,16 @@ test('Word viewer saves the original without reopening an external viewer', asyn
   assert.equal(downloads[0].filename,'Uni/A_B/Worksheet.docx');
   await assert.rejects(c.save(cdn+'x.pdf','Uni/Test/x.docx'));
 });
+
+test('Shashi profile links use exact destinations and isolate the new tab', () => {
+  const popup = read('popup.html');
+  assert.match(popup.replace(/<[^>]+>/g, ''), /Made by Shashi\./);
+  const links = [...popup.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+  assert.deepEqual(links.map(link => link[1]), [
+    'https://www.instagram.com/kysez/', 'https://www.linkedin.com/in/kysez/', 'https://x.com/raindotdev'
+  ]);
+  for (const [, , attributes] of links) {
+    assert.match(attributes, /rel="noopener noreferrer"/);
+    assert.match(attributes, /aria-label="/);
+  }
+});
