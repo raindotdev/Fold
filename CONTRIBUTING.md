@@ -1,64 +1,16 @@
-# contributing to zzz
+# Contributing to zzz
 
-thanks for considering a contribution. this project is small and focused — keep that in mind before opening a pr.
+Keep application logic in Rust and browser API adapters in `src/`. Put browser-specific manifest keys in `scripts/build.mjs`. See the [README](README.md#build-and-load) for the Rust and WebAssembly tools.
 
----
+## Verify changes
 
-## what's in scope
+1. Run `npm test`.
+2. Run `npm run build -- <target>`, where the target is `chromium`, `firefox`, or `safari`.
+3. Load the generated directory using the [README](README.md#build-and-load).
+4. Open a PDF on the portal and check the popup. Verify capture, refresh, clear, and save. On Safari, verify that the popup opens the PDF and that the viewer can save it.
 
-- bug fixes
-- support for other university e-learning platforms that use similar pdf delivery patterns
-- performance improvements to the background service worker
-- ui refinements that stay within the minimal aesthetic
+Use two portal tabs to verify that each lists its own PDFs. If your change affects permissions or capture, also check that a PDF opened on an unrelated site is ignored.
 
-## what's out of scope
+In a bug report, include the browser version, operating system, expected behavior, and steps to reproduce. Redact signed URL query strings, credentials, and private course details.
 
-- adding analytics or tracking of any kind
-- ui frameworks or build systems (keep it zero-dependency)
-- features that require storing user credentials or pdf content
-
----
-
-## setup
-
-```bash
-git clone https://github.com/void1x/zzz
-cd zzz
-
-# load in chrome: chrome://extensions → developer mode → load unpacked → zzz-ext/
-```
-
-no build step. no package.json. edit files, reload the extension in `chrome://extensions`.
-
----
-
-## code style
-
-- lowercase everywhere — filenames, comments, variable names
-- no semicolons (js)
-- 2-space indent
-- comments explain *why*, not *what*
-
----
-
-## submitting changes
-
-1. fork the repo
-2. make your changes in a branch: `git checkout -b fix/your-thing`
-3. test manually on the actual platform
-4. open a pr with a clear description of what changed and why
-
----
-
-## reporting issues
-
-open a github issue with:
-
-- what you expected to happen
-- what actually happened
-- the url pattern of the pdf that wasn't captured (redact any personal tokens)
-- chrome version and os
-
----
-
-<sub>[void1x](https://github.com/void1x)</sub>
+Follow the repository's contribution policy for pull requests.

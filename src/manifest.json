@@ -1,31 +1,25 @@
 {
   "manifest_version": 3,
   "name": "zzz",
-  "version": "3.0.0",
-  "description": "silent pdf capture · parul university · github.com/void1x",
-  "permissions": [
-    "activeTab",
-    "scripting",
-    "downloads",
-    "tabs",
-    "webRequest"
-  ],
+  "version": "3.2.0",
+  "description": "Find and save PDFs opened on the Parul University e-learning portal.",
+  "permissions": ["storage", "webRequest"],
   "host_permissions": [
     "https://api.paruluniversity.ac.in/*",
     "https://elearning.paruluniversity.ac.in/*",
-    "https://storage.googleapis.com/*",
-    "<all_urls>"
+    "https://storage.googleapis.com/*"
   ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'"
+  },
   "action": {
-    "default_popup": "popup.html",
+    "default_title": "zzz",
+    "default_popup": "popup/index.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
-  },
-  "background": {
-    "service_worker": "background.js"
   },
   "icons": {
     "16": "icons/icon16.png",

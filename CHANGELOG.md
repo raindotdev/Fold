@@ -5,6 +5,20 @@ format follows [keep a changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.2.0]
+
+- Ported PDF processing, capture lists, and popup behavior to Rust and WebAssembly.
+- Reused per-tab capture lists in memory and grouped storage writes during capture bursts.
+- Included the Rust source archive for Firefox review.
+
+## [3.1.0]
+
+- Consolidated the extension into one source tree with Chromium, Firefox, and Safari packages.
+- Limited PDF capture to the Parul University workflow and removed the unused authorization-header listener.
+- Moved capture lists to browser session storage so they survive a background restart.
+- Refreshes renewed links and uses a signed link's expiry when available.
+- Uses Safari's viewer to open and save captured PDFs.
+
 ## [3.0.0] — 2026-04-12
 
 ### added
