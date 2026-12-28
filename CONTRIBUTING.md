@@ -1,16 +1,9 @@
-# Contributing to zzz
+# Contributing to Andromeda
 
-Keep application logic in Rust and browser API adapters in `src/`. Put browser-specific manifest keys in `scripts/build.mjs`. See the [README](README.md#build-and-load) for the Rust and WebAssembly tools.
+Keep the Chrome extension in `extension/` self-contained. Use plain JavaScript, HTML and CSS with local assets. No build is needed to load the folder.
 
-## Verify changes
-
-1. Run `npm test`.
-2. Run `npm run build -- <target>`, where the target is `chromium`, `firefox`, or `safari`.
-3. Load the generated directory using the [README](README.md#build-and-load).
-4. Open a PDF on the portal and check the popup. Verify capture, refresh, clear, and save. On Safari, verify that the popup opens the PDF and that the viewer can save it.
-
-Use two portal tabs to verify that each lists its own PDFs. If your change affects permissions or capture, also check that a PDF opened on an unrelated site is ignored.
-
-In a bug report, include the browser version, operating system, expected behavior, and steps to reproduce. Redact signed URL query strings, credentials, and private course details.
-
-Follow the repository's contribution policy for pull requests.
+- Run `npm test` with Node.js 22 or later. The tests use simulated Chrome APIs for queue order, timing, access denial and path checks.
+- Load `extension/` in Chrome and refresh the classroom. Check one authorized PDF from the viewer, then two distinct topic files. Check selection, refresh, stop, filenames and folder placement. Verify that unrelated tabs show no list.
+- Avoid collecting credentials, signed links or private classroom content in fixtures or bug reports. Respect access restrictions.
+- For a release, update both version fields and the changelog. Run `npm run package` with the zip utility installed. Verify the ZIP and checksum in `dist/`. Publish both as assets on the matching GitHub release.
+- The archived `legacy/` project has its own toolchain and does not ship in Andromeda.

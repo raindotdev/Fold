@@ -1,0 +1,37 @@
+:root{--ink:#19152c;--paper:#fff9e9;--gold:#ffce43;--red:#bea2ff;--line:2px solid var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;width:392px;color:var(--ink);background:var(--paper);font:14px/1.4 Arial,sans-serif}
+header,label,.mast{display:flex;align-items:center}
+header{padding:10px 18px;gap:9px;background:#c9b4ff}
+.brand{font:italic 900 33px/.95 Georgia,serif;letter-spacing:-1.6px;padding-right:5px}
+#topic,#count{font:bold 11px/1.4 monospace;letter-spacing:1px;text-transform:uppercase}
+button{cursor:pointer;color:inherit;border:var(--line);font:700 14px Arial,sans-serif;background:var(--paper);box-shadow:3px 3px var(--ink);padding:11px}
+button:hover:enabled{filter:brightness(.95)}
+button:active:enabled{transform:translate(3px,3px);box-shadow:none}
+button:disabled{cursor:default;background:#e5dfd1!important;color:#5c584e}
+button:focus-visible,input:focus-visible{outline:3px solid #094cc8;outline-offset:2px}
+#refresh{margin-left:auto;font-size:12px;padding:6px 10px;box-shadow:2px 2px}
+#refresh span{font:700 17px/1 Arial;vertical-align:middle}
+.frieze{height:14px;border-block:var(--line);background:repeat-x center url("key.svg")}
+main{padding:0 19px 21px}
+.mast{min-height:115px;gap:5px;justify-content:space-between;border-bottom:var(--line);margin-bottom:15px}
+.mast img{align-self:flex-end}
+.copy{min-width:0;overflow-wrap:anywhere;padding:13px 0}
+#topic:not(:empty){display:inline-block;background:var(--ink);color:var(--paper);padding:3px 7px;margin-bottom:6px;max-width:100%}
+h1{font:700 25px/1.04 Georgia,serif;letter-spacing:-.85px;margin:0}
+section{border:var(--line);box-shadow:3px 3px;background:#fffef8}
+label{gap:11px;cursor:pointer;padding:10px 12px;overflow-wrap:anywhere;font-weight:600}
+input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--ink)}
+.all{background:var(--gold);border-bottom:var(--line)}
+#count{margin-left:auto;letter-spacing:0}
+#files{max-height:164px;overflow:auto}
+#files label+label{border-top:1px solid #bdb8a9}
+#files label:hover,#files label:has(:checked){background:#fff0b6}
+p{white-space:pre-line;overflow-wrap:anywhere;margin:16px 0 12px;font-size:13px;max-height:88px;overflow:auto}
+p.error{color:#922810;font-weight:bold}
+#show,#action,progress{width:100%}
+#show,progress{margin-bottom:12px}
+#action{background:var(--red);font-size:16px;padding:13px;box-shadow:4px 4px var(--ink)}
+#action:active:enabled{box-shadow:none}
+progress{accent-color:var(--ink)}
+footer{background:var(--ink);color:#fff9e9;text-align:center;letter-spacing:1px;font:bold 10px/26px monospace}

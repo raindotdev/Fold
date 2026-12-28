@@ -48,11 +48,11 @@ async function load(initial=false) {
   $('subject').textContent=page.subject || 'Study materials';
   $('topic').textContent=page.topic || '';
   if (page.viewer) {
-    if (!page.current || !page.subject || !page.topic) return status('Wait for the PDF to load and refresh UniPDF.');
+    if (!page.current || !page.subject || !page.topic) return status('Wait for the PDF to load and refresh Andromeda.');
     $('show').hidden=false;
     $('action').textContent='Download this PDF';
     $('action').disabled=false;
-    return status(page.current+'\nUniPDF will reopen this file to verify it, then return to the topic.');
+    return status(page.current+'\nAndromeda reopens the PDF to verify it, then returns to the topic.');
   }
   if (!page.subject || !page.topic || !page.titles?.length) return status('Open a subject and a topic with PDF files, then refresh.');
   for (const title of page.titles) {
@@ -62,7 +62,7 @@ async function load(initial=false) {
     $('files').append(label);
   }
   $('list').hidden=false;
-  status('Keep this topic open. Files save to Downloads/Uni under the subject name.');
+  status('Keep this topic open until downloads finish.');
   update();
 }
 $('all').onchange=()=>{for(const b of boxes()) b.checked=$('all').checked;update();};

@@ -1,57 +1,50 @@
-# zzz
+# Andromeda
 
-zzz lists PDFs you open on the Parul University e-learning portal. Open the toolbar popup to save one PDF or all captures for the current tab. Reopen a PDF on the portal when its link expires.
+**A Chrome PDF downloader for Parul University classrooms.** Save the open PDF or choose a set from one topic. Andromeda uses your existing portal session and organizes files by subject.
 
-## Screenshots
+[**Download Andromeda 4.0.0 for Chrome**](https://github.com/raindotdev/ZzZ/releases/download/v4.0.0/Andromeda-v4.0.0-Chrome.zip) · [Latest release](https://github.com/raindotdev/ZzZ/releases/latest) · [Changelog](CHANGELOG.md)
 
-| Course PDFs | Downloads |
+| Topic selection | Open PDF |
 | --- | --- |
-| ![Three course PDFs captured in the current tab](store/chrome/01-course-pdfs.png) | ![One download started, with Download all available for the remaining PDFs](store/chrome/02-download.png) |
-| **Link expiry** | **Getting started** |
-| ![Time remaining for two PDFs and a reminder to reopen an expired link](store/chrome/03-expiry.png) | ![Empty popup explaining how to capture the first PDF](store/chrome/04-get-started.png) |
+| ![Andromeda with two lecture notes selected](docs/list.png) | ![Andromeda showing the current PDF](docs/viewer.png) |
 
-## Browser support
+## Install or upgrade
 
-| Browser | Build | How to save |
-| --- | --- | --- |
-| Chrome, Edge, Brave, Opera, Vivaldi | `dist/chromium` | Download from the popup |
-| Firefox 140 or later on desktop | `dist/firefox` | Download from the popup |
-| Safari 26 or later on macOS | `dist/safari` | Open the PDF in Safari and save it from the viewer |
+Andromeda 4 succeeds ZzZ 3 and incorporates the UniPDF prototype. This release targets desktop Chrome. The [previous cross-browser implementation](legacy/) is archived for reference.
 
-The extension watches HTTPS responses from the university portal and its Google Cloud Storage delivery host. Capture is limited to the university workflow. Use zzz for course materials you have permission to save. If your browser asks for website access, grant access to the listed university and storage sites.
+1. Disable any older ZzZ or UniPDF copy in `chrome://extensions`. If your toolbar already shows Andromeda 4.0.0, skip installation.
+2. Download the **Andromeda-v4.0.0-Chrome.zip** release asset. Extract it to a permanent folder.
+3. In `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the extracted folder containing `manifest.json`.
+4. Pin Andromeda and refresh existing classroom tabs. No build, remote debugging or additional sign-in is required.
 
-## Build and load
+For source installs, load [extension/](extension/) directly. Updates to unpacked extensions are manual. Replace the files in the same folder, click **Reload** in Chrome and refresh the portal.
 
-Use Node.js 22 or later, Rust with the `wasm32-unknown-unknown` target, and `wasm-bindgen-cli` 0.2.131. The release was built with Rust 1.101.0. Install the `zip` command to generate store archives.
+## Save your first PDF
 
-```sh
-rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli --version 0.2.131 --locked
-npm test
-npm run build
-npm run package
-```
+Open **My classrooms**, choose a subject, and open a Classwork topic. In the toolbar popup, tick individual PDFs or **Select all**, then **Download selected**. If a PDF is already open, use **Download this PDF** or **Show all PDFs in topic**.
 
-- In Chromium, open the extensions manager, turn on developer mode, and load `dist/chromium` as an unpacked extension.
-- In Firefox, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on**, then choose `dist/firefox/manifest.json`.
-- In macOS Safari 26 or later, use [Apple's temporary extension instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) to load `dist/safari`. Test with website access granted. Apple documents the WebAssembly policy fix in the [Safari 26 release notes](https://developer.apple.com/documentation/safari-release-notes/safari-26-release-notes).
+Look in `Downloads/Uni/<subject>/` or press Ctrl+J. Existing downloads stay in place when upgrading. The old capture list does not transfer.
 
-Run `npm run build -- firefox` to build a single target. Run `npm run package -- chromium` to package a single target.
+## Behavior
 
-## Chrome extension boilerplate
+The popup lists rendered, enabled PDF rows on the current topic. The extension opens each selected row through the classroom viewer, which may mark it viewed. It waits for a matching PDF heading, a rendered canvas and a successful fetch from the approved CDN. It uses Chrome's download manager to request the file again, so data usage can exceed the saved file size. It returns to the topic, waits 1–2 seconds and opens the next item. Chrome keeps both copies of duplicate filenames.
 
-[UniPDF](examples/unipdf) is a standalone Manifest V3 example for the classroom topic list and PDF viewer. Load the folder directly in Chrome. It uses plain JavaScript and is excluded from the zzz release packages.
+Leave the classroom tab open and avoid changing topics during a batch. The popup can close. Reopen it for progress or to stop after the current operation. A stop does not cancel an active Chrome download. The toolbar badge shows the saved count or ! for failure. Detailed status is temporary and may disappear when Chrome suspends the worker. Restarting Chrome ends a batch.
 
-## Project layout
+## Scope and privacy
 
-- `src/manifest.json` defines shared metadata and host permissions.
-- `rust/` implements PDF detection, filename and expiry rules, capture state, and popup behavior.
-- `src/background.js` connects the Rust code to browser events, session storage, and downloads.
-- `src/popup/` contains the popup markup, styles, and browser adapter.
-- `scripts/build.mjs` compiles Rust to WebAssembly and creates browser-specific packages.
+The static content script runs only on https://elearning.paruluniversity.ac.in/. The only API permission is downloads, which Chrome labels broadly. The worker checks only download IDs it started. It needs no extra host permission to start a Chrome download. The only accepted source is https://edorer-elearning-parul-c5bfac.sgp1.cdn.digitaloceanspaces.com/ with an unsigned .pdf path and no query string or fragment. No cookie, request header, token storage, analytics, or external library APIs are used. Chrome handles its own session and download history.
 
-See [store submission](docs/store-submission.md) for release steps and [privacy](docs/privacy.md) for data handling.
+The extension does not try alternate URLs or reproduce login requests. It stops on detected restrictions, ambiguous matches, unexpected file types, or failed downloads. Chrome may follow a server redirect before the extension can detect it. If a redirect is detected, check Chrome Downloads and discard any unexpected file. Use only for material you are allowed to save.
 
-## License
+## Quick debugging
 
-MIT. See [LICENSE](LICENSE). Original project by [void1x](https://github.com/void1x).
+- **No list** — Reload the portal after installation or extension updates. Open a topic or a PDF inside it. Click Refresh. Only PDF rows in the current page are included.
+- **No verified PDF** — Try opening that file normally. If access is denied or downloads are disabled, stop. Otherwise reload the classroom, return to the list, and try one file. Cached viewers or portal changes can prevent detection.
+- **Missing or duplicate title** — The extension stops instead of guessing between identically named rows.
+- **Stuck saving** — Check Ctrl+J for a prompt, interruption, or blocked file. Chrome's “Ask where to save each file” preference may prompt for every file.
+- **Extension errors** — Open chrome://extensions, find Andromeda and check Errors. After editing, click Reload on the extension and refresh the portal. Share only redacted errors, never credentials, request headers or signed links.
+
+## Development
+
+See [Contributing](CONTRIBUTING.md) for testing and ZIP packaging. Andromeda is an independent project under the [MIT license](LICENSE). Original ZzZ project by [void1x](https://github.com/void1x).

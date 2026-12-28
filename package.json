@@ -1,13 +1,10 @@
 {
-  "name": "zzz-extension",
+  "name": "andromeda-pdf",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "cargo test --locked && node scripts/build.mjs chromium && node --test",
-    "package": "node scripts/build.mjs --zip"
+    "test": "node --test tests/*.test.js",
+    "package": "node scripts/package.mjs"
   }
 }

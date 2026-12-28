@@ -4,7 +4,7 @@ let job = null;
 const fail = message => { throw new Error(message); };
 async function send(tab, message) {
   const answer = await chrome.tabs.sendMessage(tab,message).catch(() => null);
-  if (!answer) fail('Refresh the classroom tab and reopen UniPDF.');
+  if (!answer) fail('Refresh the classroom tab and reopen Andromeda.');
   if (answer.error) fail(answer.error);
   return answer;
 }
@@ -34,7 +34,7 @@ async function run(j) {
     let page = await send(j.tab,{type:'scan'});
     if (page.viewer) {
       if (page.current !== j.titles[0] || page.topic !== j.topic || page.subject !== j.subject)
-        fail('Viewer changed. Refresh UniPDF.');
+        fail('Viewer changed. Refresh Andromeda.');
       await send(j.tab,{type:'back',subject:j.subject,topic:j.topic,title:page.current});
       page = await send(j.tab,{type:'scan'});
     }

@@ -6,13 +6,14 @@
   const stop = message => { throw new Error(message); };
   const blocked = () => /downloads? (?:are |is )?(?:disabled|not allowed|restricted|blocked)|access denied|permission denied|not authorized|session expired/i.test(document.body.innerText);
   function scan() {
-    const crumbs = [...document.querySelectorAll('nav[aria-label="Breadcrumb"] button')].map(b => b.innerText.trim());
+    const crumbs = document.querySelector('nav[aria-label="Breadcrumb"]')?.innerText
+      .split(/\n/).map(label => label.trim()).filter(Boolean) || [];
     const files = [...document.querySelectorAll(rows)].flatMap(element => {
       const match = /^Open: (.+\.pdf) — pdf(?: \(not viewed\))?$/i.exec(element.getAttribute('aria-label'));
       return match && element.getClientRects().length && !element.closest('[inert],[aria-disabled="true"],[disabled]')
         ? [{title: match[1], element}] : [];
     });
-    return {subject: crumbs[1], topic: crumbs[2] || document.querySelector('nav[aria-label="Breadcrumb"]')?.innerText.trim().split(/\n/).at(-1).trim(), files, viewer: !!document.querySelector(back)};
+    return {subject: crumbs[1], topic: crumbs[2], files, viewer: !!document.querySelector(back)};
   }
   function summary() {
     const {subject,topic,files,viewer} = scan();

@@ -4,7 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const cdn = 'https://edorer-elearning-parul-c5bfac.sgp1.cdn.digitaloceanspaces.com/';
-const read = file => readFileSync(new URL('../examples/unipdf/' + file, import.meta.url), 'utf8');
+const read = file => readFileSync(new URL('../extension/' + file, import.meta.url), 'utf8');
 
 function fixture({ viewer = false, denied = false } = {}) {
   const events = [], downloads = [], delays = [];
@@ -36,7 +36,7 @@ function fixture({ viewer = false, denied = false } = {}) {
   return { context, events, downloads, delays, job };
 }
 
-test('UniPDF limits permissions, file addresses and paths', () => {
+test('Andromeda limits permissions, file addresses and paths', () => {
   const manifest = JSON.parse(read('manifest.json'));
   assert.equal(manifest.manifest_version, 3);
   assert.deepEqual(manifest.permissions, ['downloads']);
@@ -48,7 +48,7 @@ test('UniPDF limits permissions, file addresses and paths', () => {
   assert.equal(context.savePath('../Math', 'CON.pdf'), 'Uni/_Math/_CON.pdf');
 });
 
-test('UniPDF saves files sequentially with a delay', async () => {
+test('Andromeda saves files sequentially with a delay', async () => {
   const { context, events, downloads, delays, job } = fixture();
   await context.run(job);
   assert.equal(job.done, 2);
@@ -58,7 +58,7 @@ test('UniPDF saves files sequentially with a delay', async () => {
   assert.ok(delays[0] >= 1000 && delays[0] <= 2000);
 });
 
-test('UniPDF reopens the selected viewer file and stops on access denial', async () => {
+test('Andromeda reopens the selected viewer file and stops on access denial', async () => {
   const { context, events, downloads, job } = fixture({ viewer: true, denied: true });
   await context.run(job);
   assert.deepEqual(events, ['scan', 'back', 'scan', 'resolve']);

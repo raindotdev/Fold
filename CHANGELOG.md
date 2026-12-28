@@ -1,13 +1,11 @@
-# changelog
+# Andromeda changelog
 
-all notable changes to zzz are documented here.  
-format follows [keep a changelog](https://keepachangelog.com/en/1.0.0/).
+## [4.0.0](https://github.com/raindotdev/ZzZ/releases/tag/v4.0.0)
 
----
-
-## [Unreleased]
-
-- Added a standalone Chrome example for saving individual classroom PDFs or a selection from one topic.
+- Succeeded ZzZ with the Chrome classroom downloader developed as UniPDF.
+- Added topic selection, direct viewer actions, serial downloads, progress and stop controls.
+- Introduced the Andromeda identity, constellation artwork and high-contrast popup.
+- Replaced the build requirement with a ready-to-load Chrome ZIP. Archived the previous Rust and WebAssembly implementation under `legacy/`.
 
 ## [3.2.0]
 
