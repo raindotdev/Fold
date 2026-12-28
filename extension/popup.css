@@ -80,3 +80,14 @@ footer a:hover,footer a:focus-visible{background:var(--hover);color:var(--ink)}
   footer a{transition:color 140ms,background 140ms,transform 160ms var(--ease)}
   footer a:active{transform:scale(.92)}
 }
+#help{margin-left:auto;height:32px;padding:0 11px;font-size:13px;letter-spacing:-.2px}
+#refresh{margin-left:0}
+#guide{padding:18px 19px}
+#guide ol{margin:17px 0;padding:0;list-style:none;counter-reset:step}
+#guide li{counter-increment:step;position:relative;padding-left:38px;color:var(--muted);font-size:13px;line-height:1.4}
+#guide li+li{margin-top:15px}
+#guide li:before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;background:var(--panel);border:1px solid var(--border);color:var(--ink);font-weight:600;border-radius:50%;width:25px;height:25px}
+#guide strong{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
+#guide b{font-weight:550;color:var(--ink)}
+.tip{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
+@media(prefers-reduced-motion:no-preference){#guide{animation:reveal 180ms var(--ease)}}

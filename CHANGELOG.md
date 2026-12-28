@@ -1,5 +1,8 @@
 # Fold changelog
 
+## [4.4.0](https://github.com/raindotdev/Fold/releases/tag/v4.4.0)
+
+- Added a built-in How to use guide for PDFs, Word links, batch selection and finding saved files. Close it with Done or Escape to return to your selection.
 ## Unreleased
 
 - Removed the obsolete Rust and WebAssembly project from the active tree. [Historical source](https://github.com/raindotdev/Fold/tree/v4.3.0/legacy) remains available.

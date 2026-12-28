@@ -102,3 +102,20 @@ $('show').onclick=async()=>{
   if (result?.ok) return load();
   status(result?.error || 'Reload the portal tab and try again.',true);
 };
+
+function toggleGuide(open) {
+  $('guide').hidden = !open;
+  document.querySelector('main').hidden = open;
+  $('refresh').hidden = open;
+  $('help').setAttribute('aria-expanded', String(open));
+  $('help').textContent = open ? 'Done' : 'How to use';
+  window.scrollTo(0, 0);
+  $('help').focus({preventScroll:true});
+}
+$('help').onclick = () => toggleGuide($('guide').hidden);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('guide').hidden) {
+    event.preventDefault();
+    toggleGuide(false);
+  }
+});

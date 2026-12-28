@@ -14,10 +14,21 @@
 <path fill="#0b268e" d="M29 54h33v8Z"/>
 </svg>
     <div>Fold</div>
+    <button id="help" aria-controls="guide" aria-expanded="false">How to use</button>
     <button id="refresh" title="Refresh list" aria-label="Refresh list">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
     </button>
   </header>
+  <aside id="guide" aria-labelledby="guide-title" hidden>
+    <h1 id="guide-title">How to use Fold</h1>
+    <ol>
+      <li><strong>Open a topic</strong>Sign in to Parul eLearning. Go to My classrooms, pick a subject and open a Classwork topic.</li>
+      <li><strong>Choose your files</strong>Open Fold and tick files or choose <b>Select all</b>. Viewing a PDF already? Choose <b>Download this PDF</b>.</li>
+      <li><strong>Adding Word documents?</strong>Open each Word item labeled <b>Link</b> once. Wait for the viewer, then open Fold and choose <b>Download Word file</b> or <b>Show all files in topic</b>.</li>
+      <li><strong>Download and find your files</strong>For a batch, click <b>Download</b> and keep the topic open. Look in <b>Downloads / Uni</b> under your subject.</li>
+    </ol>
+    <div class="tip">Missing a file? Return to the topic and use the refresh button in Fold.</div>
+  </aside>
   <main>
     <div class="course"><h1 id="subject">Study materials</h1><div id="topic"></div></div>
     <section id="list" hidden>
