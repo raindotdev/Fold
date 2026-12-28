@@ -118,30 +118,44 @@ impl Row {
         if self
             .display
             .as_ref()
-            .is_none_or(|previous| previous.minutes != minutes)
+            .is_none_or(|previous| previous.minutes != minutes || previous.action != self.action)
         {
-            let expiry = if expired {
+            let saved = self.action == Action::Succeeded;
+            let status = if saved {
+                if can_download {
+                    "Download started"
+                } else {
+                    "Opened in Safari"
+                }
+                .into()
+            } else if expired {
                 "Link expired. Reopen the PDF.".into()
             } else {
                 format!("{minutes} min remaining")
             };
-            self.meta.set_text_content(Some(&expiry));
-            let _ = self.meta.class_list().toggle_with_force("expired", expired);
+            self.meta.set_text_content(Some(&status));
+            let classes = self.meta.class_list();
+            let _ = classes.toggle_with_force("saved", saved);
+            let _ = classes.toggle_with_force("expired", expired && !saved);
+            let _ = classes.toggle_with_force("soon", !saved && (1..=5).contains(&minutes));
         }
 
-        if self
-            .display
-            .as_ref()
-            .is_none_or(|previous| previous.action != self.action)
-        {
+        if self.display.as_ref().is_none_or(|previous| {
+            previous.action != self.action || (previous.minutes <= 0) != expired
+        }) {
             let text = match self.action {
-                Action::Ready if can_download => "↓",
+                Action::Ready if can_download => "",
                 Action::Ready => "Open",
                 Action::Pending(_) => "…",
                 Action::Succeeded => "✓",
+                Action::Failed if expired => "Expired",
                 Action::Failed => "Retry",
             };
             self.button.set_text_content(Some(text));
+            let _ = self
+                .button
+                .class_list()
+                .toggle_with_force("download", can_download && self.action == Action::Ready);
             let _ = self
                 .button
                 .class_list()
@@ -177,7 +191,7 @@ struct Views {
     clear: HtmlButtonElement,
     all: HtmlButtonElement,
     refresh: HtmlButtonElement,
-    idle_refresh: HtmlButtonElement,
+    heading: HtmlElement,
     template: HtmlTemplateElement,
 }
 
@@ -199,7 +213,7 @@ impl Views {
             clear: get("clearBtn")?.dyn_into()?,
             all: get("dlAllBtn")?.dyn_into()?,
             refresh: get("refreshBtn")?.dyn_into()?,
-            idle_refresh: get("idleRefreshBtn")?.dyn_into()?,
+            heading: get("listHeading")?.dyn_into()?,
             template: get("rowTemplate")?.dyn_into()?,
         })
     }
@@ -207,6 +221,11 @@ impl Views {
     fn announce(&self, message: &str, error: bool) {
         self.notice.set_text_content(Some(message));
         let _ = self.notice.class_list().toggle_with_force("error", error);
+    }
+
+    fn set_status(&self, text: &str, live: bool) {
+        self.status.set_text_content(Some(text));
+        let _ = self.status.class_list().toggle_with_force("live", live);
     }
 }
 
@@ -236,7 +255,6 @@ impl Popup {
             .set_disabled(self.rows.iter().all(|row| row.button.disabled()));
         self.views.clear.set_disabled(self.clearing);
         self.views.refresh.set_disabled(self.clearing);
-        self.views.idle_refresh.set_disabled(self.clearing);
     }
 
     fn render(&mut self, pdfs: Vec<Pdf>) -> Result<(), JsValue> {
@@ -273,17 +291,13 @@ impl Popup {
 
         let count = self.rows.len();
         self.views.empty.set_hidden(count != 0);
+        self.views.heading.set_hidden(count == 0);
         self.views.footer.set_hidden(count == 0);
         self.views
             .open_hint
             .set_hidden(self.can_download || count == 0);
         self.views.count.set_text_content(Some(&count.to_string()));
-        let status = if count == 0 {
-            "Listening".into()
-        } else {
-            format!("{count} captured")
-        };
-        self.views.status.set_text_content(Some(&status));
+        self.views.set_status("Listening", true);
         self.paint_actions();
         Ok(())
     }
@@ -331,10 +345,8 @@ fn refresh(app: &App) {
             if generation == popup.refresh_version {
                 let render = result.and_then(|list| popup.render(list.pdfs));
                 if render.is_err() {
-                    popup.views.status.set_text_content(Some("Unavailable"));
-                    if popup.rows.is_empty() {
-                        popup.views.empty.set_hidden(false);
-                    }
+                    popup.views.set_status("Unavailable", false);
+                    popup.views.empty.set_hidden(true);
                     popup
                         .views
                         .announce("Could not load captured PDFs. Refresh to try again.", true);
@@ -390,7 +402,7 @@ fn clear(app: &App) {
         {
             let mut popup = app.borrow_mut();
             if cleared && popup.render(Vec::new()).is_ok() {
-                popup.views.announce("Capture list cleared.", false);
+                popup.views.announce("", false);
             } else {
                 popup
                     .views
@@ -518,6 +530,10 @@ pub fn start_popup(
     } else {
         "Open all"
     }));
+    views
+        .all
+        .class_list()
+        .toggle_with_force("download", can_download)?;
 
     let popup = Rc::new(RefCell::new(Popup {
         views,
@@ -550,13 +566,14 @@ pub fn start_popup(
                 perform(&app, Some(&id));
             }
         })?;
-        for button in [&popup_view.views.refresh, &popup_view.views.idle_refresh] {
-            let app = Rc::clone(&popup);
-            click(button, move |_| {
-                app.borrow().views.announce("", false);
-                refresh(&app);
-            })?;
-        }
+        let app = Rc::clone(&popup);
+        click(&popup_view.views.refresh, move |_| {
+            let popup = app.borrow();
+            popup.views.announce("", false);
+            popup.views.set_status("Refreshing…", false);
+            drop(popup);
+            refresh(&app);
+        })?;
     }
 
     let app = Rc::clone(&popup);
@@ -571,6 +588,7 @@ pub fn start_popup(
             && tab_id.is_some()
             && app.borrow().tab.map(f64::from) == tab_id
         {
+            app.borrow().views.announce("", false);
             refresh(&app);
         }
     })
@@ -597,10 +615,11 @@ pub fn start_popup(
             tab_id.filter(|id| *id >= 0.0 && *id <= f64::from(i32::MAX) && id.fract() == 0.0)
         {
             popup.borrow_mut().tab = Some(tab_id as i32);
+            popup.borrow().views.refresh.set_disabled(false);
             refresh(&popup);
         } else {
             let popup = popup.borrow();
-            popup.views.status.set_text_content(Some("Unavailable"));
+            popup.views.set_status("Unavailable", false);
             popup
                 .views
                 .announce("Switch to an e-learning tab and reopen zzz.", true);

@@ -3,53 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zzz</title>
+  <title>ZzZ</title>
   <link rel="stylesheet" href="popup.css">
   <link rel="preload" href="../wasm/zzz_bg.wasm" as="fetch" type="application/wasm" crossorigin>
 </head>
 <body>
-  <header class="hd">
-    <div>
-      <h1 class="hd-name">zzz</h1>
-      <p class="hd-sub">Parul University PDF capture</p>
-    </div>
-    <div class="hd-status">
-      <span class="pulse" aria-hidden="true"></span>
-      <span id="statusText">Loading…</span>
-    </div>
+  <header>
+    <h1><span class="mark" aria-hidden="true"></span>ZzZ</h1>
+    <span id="statusText" role="status">Loading…</span>
+    <button id="refreshBtn" aria-label="Refresh" title="Refresh" disabled>
+      <span class="refresh-icon" aria-hidden="true"></span>
+    </button>
   </header>
 
-  <main class="body" id="body">
-    <div class="idle" id="emptyState" hidden>
-      <p class="idle-label">No captures yet</p>
-      <p class="idle-hint">Open a PDF on the e-learning portal, then check here.</p>
-      <button type="button" class="btn btn-ghost" id="idleRefreshBtn">Refresh</button>
+  <main>
+    <section id="emptyState" hidden>
+      <div class="illustration" aria-hidden="true">
+        <div class="folder"><span class="paper"></span></div>
+      </div>
+      <h2>No captures yet</h2>
+      <p>PDFs you open on the Parul University e‑learning portal appear here automatically.</p>
+    </section>
+    <div id="listHeading" hidden>
+      <h2>PDFs in this tab <span id="pdfCount">0</span></h2>
+      <button id="clearBtn" title="Clear this tab’s list">Clear</button>
     </div>
     <ul id="captures" aria-label="Captured PDFs"></ul>
   </main>
 
   <p class="notice" id="openHint" hidden>Open a PDF, then save it from Safari’s PDF viewer.</p>
   <p class="notice" id="notice" role="status"></p>
-
-  <footer class="ft" id="footer" hidden>
-    <span class="ft-count"><em id="pdfCount">0</em> files</span>
-    <div class="ft-actions">
-      <button type="button" class="btn btn-ghost" id="refreshBtn">Refresh</button>
-      <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
-      <button type="button" class="btn btn-primary" id="dlAllBtn">Download all</button>
-    </div>
+  <footer id="footer" hidden>
+    <button id="dlAllBtn">Download all</button>
   </footer>
 
   <template id="rowTemplate">
     <li class="row">
+      <span class="file" aria-hidden="true">PDF</span>
       <div class="row-info">
-        <div class="row-name"></div>
+        <div class="row-name" dir="auto"></div>
         <div class="row-meta"></div>
       </div>
-      <button type="button" class="dl"></button>
+      <button class="dl"></button>
     </li>
   </template>
-
   <script type="module" src="popup.js"></script>
 </body>
 </html>

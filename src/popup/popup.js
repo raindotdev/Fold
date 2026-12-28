@@ -15,5 +15,6 @@ try {
   )
 } catch {
   document.getElementById('statusText').textContent = 'Unavailable'
+  document.getElementById('notice').classList.add('error')
   document.getElementById('notice').textContent = 'Could not start zzz. Reopen the popup to try again.'
 }
