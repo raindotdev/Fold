@@ -2,7 +2,7 @@
 
 Save PDFs, Word documents and PowerPoint presentations from your Parul University classroom for offline study. Choose one file or select several. Fold organizes them by subject in `Downloads/Uni/`.
 
-[**Download Fold for Chromium browsers**](https://github.com/raindotdev/Fold/releases/download/v4.5.0/Fold-v4.5.0-Chromium.zip)
+**Canary release:** [Download Fold v4.5.0 for Chromium browsers](https://github.com/raindotdev/Fold/releases/download/v4.5.0/Fold-v4.5.0-Chromium.zip)
 
 Coming soon to the Chrome Web Store
 
