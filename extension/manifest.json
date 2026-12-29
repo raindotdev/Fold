@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Fold • Parul University",
-  "version": "4.4.0",
+  "version": "4.4.1",
   "description": "Save selected PDFs and Word documents from the current Parul University classroom topic.",
   "icons": {"16":"16.png","48":"48.png","128":"128.png"},
   "permissions": ["downloads"],

@@ -1,7 +1,16 @@
 (() => {
   const rows = 'article[role="button"][aria-label^="Open: "]';
   const back = 'button[aria-label^="Back to topic"]';
-  const heading = () => [...document.querySelectorAll('h2')].find(h => /\.pdf$/i.test(h.innerText.trim()));
+  function pdfTitle(label) {
+    const title = label.trim();
+    return title && (/\.pdf$/i.test(title) ? title : title + '.pdf');
+  }
+  function pdfViewer() {
+    const viewer = document.querySelector(back)?.closest('.clv2__viewer');
+    const body = viewer?.querySelector('.clv2__viewer-body--pdf');
+    const heading = viewer?.querySelector('header h2');
+    if (body && heading) return {title: pdfTitle(heading.innerText), body};
+  }
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
   const stop = message => { throw new Error(message); };
   const blocked = () => /downloads? (?:are |is )?(?:disabled|not allowed|restricted|blocked)|access denied|permission denied|not authorized|session expired/i.test(document.body.innerText);
@@ -25,14 +34,14 @@
     if (currentWord && crumbs[2]) known.set(key(crumbs[1],crumbs[2],currentWord.label),currentWord.title);
     let links = false;
     const files = [...document.querySelectorAll(rows)].flatMap(element => {
-      const match = /^Open: (.+\.pdf) — pdf(?: \(not viewed\))?$/i.exec(element.getAttribute('aria-label'));
+      const pdf = /^Open: (.+) — pdf(?: \(not viewed\))?$/i.exec(element.getAttribute('aria-label'));
       const link = /^Open: (.+) — link(?: \(not viewed\))?$/i.exec(element.getAttribute('aria-label'));
-      const title = match?.[1] || (link && known.get(key(crumbs[1],crumbs[2],link[1])));
+      const title = pdf ? pdfTitle(pdf[1]) : link && known.get(key(crumbs[1],crumbs[2],link[1]));
       if (link && !title) links = true;
       return title && element.getClientRects().length && !element.closest('[inert],[aria-disabled="true"],[disabled]')
         ? [{title, element}] : [];
     });
-    return {links, current:currentWord?.title || heading()?.innerText.trim(), subject: crumbs[1], topic: crumbs[2], files, viewer: !!document.querySelector(back)};
+    return {links, current:currentWord?.title || pdfViewer()?.title, subject: crumbs[1], topic: crumbs[2], files, viewer: !!document.querySelector(back)};
   }
   function summary() {
     const {subject,topic,files,viewer,current,links} = scan();
@@ -76,8 +85,8 @@
       return await until(() => {
         if (denied) stop('The file server refused the request. Queue stopped.');
         if (urls.size > 1) stop('Several PDFs loaded together. Unable to identify the selected file.');
-        if (heading()?.innerText.trim() !== title || !document.querySelector(back) ||
-            ![...document.querySelectorAll('canvas')].some(c => c.width && c.height)) return;
+        const viewer = pdfViewer();
+        if (viewer?.title !== title || ![...viewer.body.querySelectorAll('canvas')].some(c => c.width && c.height)) return;
         if (!renderedAt) renderedAt = Date.now();
         if (urls.size === 1 && Date.now() - renderedAt >= 1000) return [...urls][0];
       }, 'No verified PDF loaded. Check access or reopen the topic.', 45000);

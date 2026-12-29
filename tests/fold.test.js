@@ -48,6 +48,42 @@ test('Fold limits permissions, file addresses and paths', () => {
   assert.equal(context.savePath('../Math', 'CON.pdf'), 'Uni/_Math/_CON.pdf');
 });
 
+test('Fold recognizes PDF display names without file extensions in the topic and viewer', async () => {
+  let viewerOpen = false;
+  let reply;
+  const row = label => ({ getAttribute: () => label, getClientRects: () => [{}], closest: () => null });
+  const rows = [row('Open: Unit 1 — pdf (not viewed)'), row('Open: Notes.PDF — pdf'), row('Open: Unit 2 — link')];
+  const heading = { innerText: 'Unit 1' };
+  const pdfBody = {};
+  const viewer = {
+    querySelector: selector => ({ 'header h2': heading, '.clv2__viewer-body--pdf': pdfBody })[selector],
+  };
+  const back = { closest: selector => selector === '.clv2__viewer' ? viewer : null };
+  const context = vm.createContext({
+    chrome: { runtime: { onMessage: { addListener: listener => { reply = listener; } } } },
+    document: {
+      body: {},
+      querySelector: selector => ({
+        'nav[aria-label="Breadcrumb"]': { innerText: 'Subjects\nMAD\nPPTs' },
+        'button[aria-label^="Back to topic"]': viewerOpen ? back : null,
+      })[selector],
+      querySelectorAll: selector => selector.startsWith('article') ? (viewerOpen ? [] : rows)
+        : selector === 'h2' && viewerOpen ? [heading] : [],
+    },
+    location: { pathname: '/classrooms/test/student' },
+    MutationObserver: class { observe() {} },
+  });
+  vm.runInContext(read('content.js'), context);
+  const scan = () => new Promise(resolve => reply({ type: 'scan' }, {}, resolve));
+  const topic = await scan();
+  assert.deepEqual(Array.from(topic.titles), ['Unit 1.pdf', 'Notes.PDF']);
+  assert.equal(topic.links, true);
+  viewerOpen = true;
+  const pdf = await scan();
+  assert.equal(pdf.viewer, true);
+  assert.equal(pdf.current, 'Unit 1.pdf');
+});
+
 test('Fold saves files sequentially with a delay', async () => {
   const { context, events, downloads, delays, job } = fixture();
   await context.run(job);

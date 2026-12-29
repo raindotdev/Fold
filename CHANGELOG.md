@@ -1,5 +1,9 @@
 # Fold changelog
 
+## [4.4.1](https://github.com/raindotdev/Fold/releases/tag/v4.4.1)
+
+- Fixed downloads from the topic list and PDF viewer when the portal omits `.pdf` from a display title, such as `Unit 1`.
+
 ## [4.4.0](https://github.com/raindotdev/Fold/releases/tag/v4.4.0)
 
 - Added a built-in How to use guide for PDFs, Word links, batch selection and finding saved files. Close it with Done or Escape to return to your selection.
