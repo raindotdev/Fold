@@ -17,8 +17,7 @@ Use a current desktop Chromium browser that permits unpacked extensions. Sign in
 
 Open documents labeled **Link** once in the portal so Fold can recognize them. Items labeled **Download** use the portal’s own button. If the portal has no file URL, Fold lists the missing item and continues the batch.
 
-## Brand kit
-
+## ui overview
 ![Fold wordmark and folded F logo in cobalt blue](store/chromium/marquee.png)
 
 | Light mode · File selection | Dark mode | Word viewer |
