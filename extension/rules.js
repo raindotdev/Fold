@@ -1,7 +1,7 @@
 const portalOrigin = 'https://elearning.paruluniversity.ac.in';
 const cdnOrigin = 'https://edorer-elearning-parul-c5bfac.sgp1.cdn.digitaloceanspaces.com';
 function fileType(name) {
-  return /\.(pdf|docx?)$/i.exec(name)?.[1].toLowerCase();
+  return /\.(pdf|docx?|pptx?)$/i.exec(name)?.[1].toLowerCase();
 }
 function allowedPDF(value) {
   return fileType(value)==='pdf' && allowedSource(value);
@@ -26,7 +26,7 @@ function savePath(subject, title) {
   if (!type) throw new Error('Unsupported file type.');
   return 'Uni/' + cleanName(subject, 45) + '/' + cleanName(title.slice(0,-type.length-1), 60) + '.' + type;
 }
-function wordSource(src) {
+function officeSource(src) {
   try {
     const frame = new URL(src);
     if (frame.origin !== 'https://view.officeapps.live.com' ||
@@ -40,7 +40,9 @@ function validMime(type, mime) {
   const expected = {
     pdf:'application/pdf',
     doc:'application/msword',
-    docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    ppt:'application/vnd.ms-powerpoint',
+    pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation'
   };
   return !mime || mime === 'application/octet-stream' || mime === expected[type];
 }

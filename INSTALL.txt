@@ -1,0 +1,12 @@
+Fold 4 — desktop Chromium browsers
+
+1. Extract the entire Chromium ZIP into a permanent folder. Don't open popup.html directly.
+2. Open chrome://extensions, brave://extensions or edge://extensions.
+3. Turn on Developer mode. Click Load unpacked and choose the folder containing manifest.json.
+4. If another copy of Fold is installed, disable it. Pin the new copy.
+5. Sign in at https://elearning.paruluniversity.ac.in/ on this device. Reload any classroom tabs that were open during installation.
+6. Open a Classwork topic and click Fold. The first launch shows How to use.
+
+Fold saves files under Uni in your browser's download folder. It doesn't include an account or sign-in session. If the list stays empty, check that the extension has access to the portal and reload the classroom tab. Open documents labeled Link once in the portal before adding them to a batch.
+
+Use a current desktop browser that allows unpacked Chrome extensions. This ZIP isn't an installer for mobile Chrome, Safari or Firefox.

@@ -52,11 +52,19 @@ test('Fold recognizes PDF display names without file extensions in the topic and
   let viewerOpen = false;
   let reply;
   const row = label => ({ getAttribute: () => label, getClientRects: () => [{}], closest: () => null });
-  const rows = [row('Open: Unit 1 — pdf (not viewed)'), row('Open: Notes.PDF — pdf'), row('Open: Unit 2 — link')];
+  const rows = [
+    row('Open: Unit  1 — pdf (not viewed)'), row('Open: Notes.PDF — pdf'),
+    row('Open: Unit 2 — link'), row('Open: Slides.pptx — presentation'),
+    row('Open: Lab  Notes.docx — document'), row('Open: Exam.pdf — document'),
+    row('Open: Manual — pdf'), row('Open: Manual — pdf'), row('Open: Site — link'),
+    row('Open: Work.docx — pdf'), row('Open: Outcomes — document'),
+  ];
   const heading = { innerText: 'Unit 1' };
-  const pdfBody = {};
+  const pdfBody = { querySelector: () => null };
+  const position = { innerText: '1 / 11' };
   const viewer = {
-    querySelector: selector => ({ 'header h2': heading, '.clv2__viewer-body--pdf': pdfBody })[selector],
+    querySelector: selector => ({ 'header h2': heading, '.clv2__viewer-body--pdf': pdfBody,
+      '.clv2__viewer-count': position })[selector],
   };
   const back = { closest: selector => selector === '.clv2__viewer' ? viewer : null };
   const context = vm.createContext({
@@ -73,15 +81,51 @@ test('Fold recognizes PDF display names without file extensions in the topic and
     location: { pathname: '/classrooms/test/student' },
     MutationObserver: class { observe() {} },
   });
-  vm.runInContext(read('content.js'), context);
+  vm.runInContext(read('rules.js') + '\n' + read('content.js'), context);
   const scan = () => new Promise(resolve => reply({ type: 'scan' }, {}, resolve));
   const topic = await scan();
-  assert.deepEqual(Array.from(topic.titles), ['Unit 1.pdf', 'Notes.PDF']);
+  assert.deepEqual(Array.from(topic.titles), [
+    'Unit 1.pdf', 'Notes.PDF', 'Slides.pptx', 'Lab Notes.docx', 'Exam.pdf',
+    'Manual (item 7).pdf', 'Manual (item 8).pdf', 'Work.docx', 'Outcomes.docx',
+  ]);
   assert.equal(topic.links, true);
   viewerOpen = true;
   const pdf = await scan();
   assert.equal(pdf.viewer, true);
   assert.equal(pdf.current, 'Unit 1.pdf');
+  heading.innerText = 'Unit 2';
+  position.innerText = '3 / 11';
+  await scan();
+  heading.innerText = 'Outcomes';
+  position.innerText = '11 / 11';
+  assert.equal((await scan()).current, 'Outcomes.pdf');
+  viewerOpen = false;
+  const refreshed = await scan();
+  assert.equal(refreshed.titles[2], 'Unit 2.pdf');
+  assert.equal(refreshed.titles.at(-1), 'Outcomes.pdf');
+});
+
+test('A missing portal file is reported without dropping the next selection', async () => {
+  const {context, job, downloads} = fixture();
+  const send = context.chrome.tabs.sendMessage;
+  context.chrome.tabs.sendMessage = async (tab, m) => m.type === 'resolve' && m.title === 'One.pdf'
+    ? {missing: true} : send(tab, m);
+  await context.run(job);
+  assert.equal(job.done, 1);
+  assert.equal(downloads[0].filename, 'Uni/A_B/Two.pdf');
+  assert.deepEqual(Array.from(job.missing), ['One.pdf']);
+  assert.match(job.error, /One\.pdf/);
+});
+
+test('PowerPoint originals require an approved Office embed and matching MIME', () => {
+  const {context:c} = fixture();
+  const url = cdn + 'Unit.pptx';
+  const wrap = file => 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(file);
+  assert.equal(c.officeSource(wrap(url)), url);
+  assert.equal(c.officeSource(wrap(cdn + 'Unit.pptm')), undefined);
+  assert.equal(c.officeSource(wrap(url + '?signed')), undefined);
+  assert.equal(c.validMime('pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'), true);
+  assert.equal(c.validMime('pptx', 'application/pdf'), false);
 });
 
 test('Fold saves files sequentially with a delay', async () => {
@@ -108,15 +152,15 @@ test('Fold accepts unsigned Word originals inside verified Office embeds only', 
   const wrap = file => 'https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(file);
   for (const type of ['doc','docx']) {
     const src=cdn+'Study%20notes.'+type;
-    assert.equal(c.wordSource(wrap(src)),src);
+    assert.equal(c.officeSource(wrap(src)),src);
     assert.equal(c.savePath('Class', 'Week:1.'+type), 'Uni/Class/Week_1.'+type);
-    assert.equal(c.wordSource(wrap(src+'?x=1')),undefined);
-    assert.equal(c.wordSource(wrap(src).replace('.live.com','.live.com.example')),undefined);
+    assert.equal(c.officeSource(wrap(src+'?x=1')),undefined);
+    assert.equal(c.officeSource(wrap(src).replace('.live.com','.live.com.example')),undefined);
     assert.equal(c.validMime(type,'text/html'),false);
   }
-  assert.equal(c.wordSource(wrap('https://example.org/x.docx')),undefined);
-  assert.equal(c.wordSource(wrap(cdn+'x.docm')),undefined);
-  assert.equal(c.wordSource(wrap(cdn+'x.pdf')),undefined);
+  assert.equal(c.officeSource(wrap('https://example.org/x.docx')),undefined);
+  assert.equal(c.officeSource(wrap(cdn+'x.docm')),undefined);
+  assert.equal(c.officeSource(wrap(cdn+'x.pdf')),undefined);
 });
 
 test('Word viewer saves the original without reopening an external viewer', async () => {
@@ -124,7 +168,7 @@ test('Word viewer saves the original without reopening an external viewer', asyn
   job.titles=['Worksheet.docx'];
   c.chrome.tabs.sendMessage=async (_,m) => {
     if(m.type==='scan') return {...job,viewer:true,current:job.titles[0]};
-    assert.equal(m.type,'currentWord');
+    assert.equal(m.type,'currentOffice');
     return {url:cdn+'weekly.docx'};
   };
   c.chrome.downloads.search=async()=>[{state:'complete',mime:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',fileSize:6000}];
@@ -134,12 +178,39 @@ test('Word viewer saves the original without reopening an external viewer', asyn
   await assert.rejects(c.save(cdn+'x.pdf','Uni/Test/x.docx'));
 });
 
-test('Shashi profile links use exact destinations and isolate the new tab', () => {
+test('The guide opens once per profile and stays available on demand', () => {
+  const storage = new Map();
+  function launch() {
+    const nodes = new Map();
+    const get = id => {
+      if (!nodes.has(id)) nodes.set(id, {hidden:id==='guide', focus() {}, setAttribute() {}});
+      return nodes.get(id);
+    };
+    const document = {getElementById:get, querySelector:get, addEventListener() {}};
+    vm.runInNewContext(read('popup.js'), {
+      document, window:{scrollTo() {}}, chrome:{tabs:{query:()=>new Promise(()=>{})}},
+      localStorage:{getItem:key=>storage.get(key), setItem:(key,value)=>storage.set(key,value)},
+    });
+    return get;
+  }
+  const first = launch();
+  assert.equal(first('guide').hidden, false);
+  assert.equal(first('main').hidden, true);
+  first('help').onclick();
+  assert.equal(first('main').hidden, false);
+  const next = launch();
+  assert.equal(next('guide').hidden, true);
+  next('help').onclick();
+  assert.equal(next('guide').hidden, false);
+});
+
+test('Repository and creator links use exact destinations and isolate the new tab', () => {
   const popup = read('popup.html');
   assert.match(popup.replace(/<[^>]+>/g, ''), /Made by Shashi\./);
   const links = [...popup.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
   assert.deepEqual(links.map(link => link[1]), [
-    'https://www.instagram.com/kysez/', 'https://www.linkedin.com/in/kysez/', 'https://x.com/raindotdev'
+    'https://github.com/raindotdev/Fold', 'https://www.instagram.com/kysez/',
+    'https://www.linkedin.com/in/kysez/', 'https://x.com/raindotdev'
   ]);
   for (const [, , attributes] of links) {
     assert.match(attributes, /rel="noopener noreferrer"/);

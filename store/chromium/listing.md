@@ -1,8 +1,8 @@
 # Fold • Parul University
 
-Save selected classroom PDFs and Word documents for offline study, organized by subject.
+Save classroom PDFs, Word documents and PowerPoint presentations for offline study, organized by subject.
 
-Open a Parul University classroom topic, choose files and let Fold save them one at a time. You can also download the open PDF or an original Word file from a supported viewer. Open Word items labeled Link once before adding them to a batch. Keep the classroom tab open while saving.
+Open a Parul University classroom topic, choose files and let Fold save them one at a time. You can also download a PDF, Word file or PowerPoint presentation from a supported viewer. Open documents labeled Link once before adding them to a batch. Keep the classroom tab open while saving.
 
 Fold uses your existing portal session. Use it only for material you have permission to save. Fold is an independent project and is not affiliated with or endorsed by Parul University.
 

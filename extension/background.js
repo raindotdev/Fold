@@ -36,7 +36,7 @@ async function run(j) {
       if (page.current !== j.titles[0] || page.topic !== j.topic || page.subject !== j.subject)
         fail('Viewer changed. Refresh Fold.');
       if (fileType(page.current)!=='pdf' && j.titles.length===1) {
-        const {url}=await send(j.tab,{type:'currentWord',title:page.current,subject:j.subject,topic:j.topic});
+        const {url}=await send(j.tab,{type:'currentOffice',title:page.current,subject:j.subject,topic:j.topic});
         if (j.stop) { j.phase='Stopped'; return; }
         j.phase='Saving';
         await save(url,savePath(j.subject,page.current));
@@ -44,7 +44,8 @@ async function run(j) {
         j.phase='Complete';
         return;
       }
-      await send(j.tab,{type:'back',subject:j.subject,topic:j.topic,title:page.current});
+      const returned = await send(j.tab,{type:'back',subject:j.subject,topic:j.topic,title:page.current});
+      if (returned.title) j.titles[0] = returned.title;
       page = await send(j.tab,{type:'scan'});
     }
     if (!j.subject || !j.topic || page.subject !== j.subject || page.topic !== j.topic ||
@@ -56,27 +57,32 @@ async function run(j) {
       j.current = title;
       j.phase = 'Opening';
       const info = {title,subject:j.subject,topic:j.topic};
-      const {url} = await send(j.tab,{...info,type:'resolve'});
-      if (!j.stop) {
+      const {url,name,missing} = await send(j.tab,{...info,type:'resolve'});
+      if (missing) {
+        (j.missing ??= []).push(title);
+      } else if (!j.stop) {
         if (seen.has(url)) fail('Two selections resolved to the same file. Check the topic.');
         seen.add(url);
         j.phase = 'Saving';
-        await save(url,savePath(j.subject,title));
+        await save(url,savePath(j.subject,name || title));
         j.done++;
       }
       j.phase = 'Returning to topic';
       await send(j.tab,{...info,type:'back'});
-      if (!j.stop && j.done < j.titles.length) {
+      if (!j.stop && j.done + (j.missing?.length || 0) < j.titles.length) {
         j.phase = 'Waiting';
         await wait(1000 + Math.random()*1000);
       }
     }
-    j.phase = j.stop ? 'Stopped' : 'Complete';
+    j.phase = j.stop ? 'Stopped' : j.missing?.length ? 'Finished with missing files' : 'Complete';
     j.current = '';
   } catch (e) {
     j.phase = 'Stopped';
     j.error = e.message;
   } finally {
+    if (j.missing?.length) {
+      j.error = [j.error, 'No content URL in the portal: ' + j.missing.join(', ')].filter(Boolean).join('\n');
+    }
     clearInterval(timer);
     j.running = false;
     chrome.action.setBadgeBackgroundColor({color:j.error?'#a93427':'#137568'});

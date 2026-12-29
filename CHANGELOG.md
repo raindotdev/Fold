@@ -1,5 +1,13 @@
 # Fold changelog
 
+## [4.5.0](https://github.com/raindotdev/Fold/releases/tag/v4.5.0)
+
+- Added PowerPoint downloads and support for PDFs and Office files with incorrect portal labels. Open items labeled **Link** once to identify them.
+- Fixed downloads for titles with repeated spaces and distinguished duplicate titles by their position in the topic.
+- Report missing file URLs without stopping the rest of the batch. Access restrictions still stop the queue.
+- Show the guide on first launch, include installation instructions in the ZIP and add an optional GitHub star link.
+- Use SF Pro Medium where available and bundled DM Sans elsewhere.
+
 ## [4.4.1](https://github.com/raindotdev/Fold/releases/tag/v4.4.1)
 
 - Fixed downloads from the topic list and PDF viewer when the portal omits `.pdf` from a display title, such as `Unit 1`.

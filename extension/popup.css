@@ -4,7 +4,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{width:392px;margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 FoldSans,system-ui,sans-serif;letter-spacing:-.2px}
+body{width:392px;margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",FoldMedium,FoldSans,system-ui,sans-serif;letter-spacing:-.2px}
 button{font:inherit;cursor:pointer;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:inherit;font-weight:500}
 button:disabled{opacity:.5;cursor:default}
 button:hover:enabled,label:hover{background:var(--hover)}
@@ -39,8 +39,13 @@ p.error{color:light-dark(#b12329,#ff999e)}
 #show{margin-top:9px}
 progress{width:100%;accent-color:var(--ink);margin-bottom:10px}
 @font-face {
+  font-family:FoldMedium;
+  src:local("SF Pro Text Medium"),local("SFProText-Medium"),local("SF Pro Medium"),local("SFPro-Medium");
+  font-weight:500;
+}
+@font-face {
   font-family:FoldSans;
-  src:local("Zed Text Variable"),local("Zed Variable"),local("Zed Text"),url("DMSans.ttf") format("truetype");
+  src:url("DMSans.ttf") format("truetype");
   font-weight:100 1000;
   font-display:swap;
 }
@@ -70,12 +75,14 @@ progress{width:100%;accent-color:var(--ink);margin-bottom:10px}
   @keyframes land{35%{transform:translateY(2px)}70%{transform:translateY(-1px)}}
 }
 body{max-height:600px;overflow-y:auto}
-footer,footer nav,footer a{display:flex;align-items:center}
+footer,footer nav,footer nav a{display:flex;align-items:center}
 footer{border-top:1px solid var(--border);padding:8px 11px 8px 19px;color:var(--muted);font-size:12px;justify-content:space-between}
 footer b{font-weight:550;color:var(--ink)}
-footer a{width:34px;height:34px;justify-content:center;border-radius:9px;color:inherit}
+footer nav a{width:34px;height:34px;justify-content:center;border-radius:9px;color:inherit}
+.star{color:var(--ink);font-weight:550;text-decoration:none}
+.star:hover,.star:focus-visible{text-decoration:underline;text-underline-offset:2px}
 footer svg{height:18px;width:18px}
-footer a:hover,footer a:focus-visible{background:var(--hover);color:var(--ink)}
+footer nav a:hover,footer nav a:focus-visible{background:var(--hover);color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
   footer a{transition:color 140ms,background 140ms,transform 160ms var(--ease)}
   footer a:active{transform:scale(.92)}

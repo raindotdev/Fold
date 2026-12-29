@@ -50,15 +50,17 @@ async function load(initial=false) {
   $('subject').textContent=page.subject || 'Study materials';
   $('topic').textContent=page.topic || '';
   if (page.viewer) {
-    if (!page.current || !page.subject || !page.topic) return status('Wait for the viewer to load. Fold supports PDFs and original Word files on the university CDN.');
+    if (page.missing) return status('The portal has no file URL for this item. Return to the topic and choose another file.',true);
+    if (!page.current || !page.subject || !page.topic) return status('Wait for a PDF, Word document or PowerPoint presentation to load.');
     $('current').hidden=$('show').hidden=false;
     $('current').replaceChildren(fileTitle(page.current));
-    const word=/\.docx?$/i.test(page.current);
-    $('action').textContent=word?'Download Word file':'Download this PDF';
+    const pdf=/\.pdf$/i.test(page.current);
+    $('action').textContent=pdf?'Download this PDF':/\.pptx?$/i.test(page.current)?'Download presentation':'Download Word file';
     $('action').disabled=false;
-    return status(word?'Save the original Word document.':'Fold reopens the PDF to verify it, then returns to the topic.');
+    return status(pdf?'Fold reopens the PDF to verify it, then returns to the topic.':'Save the original Office file.');
   }
-  if (!page.subject || !page.topic || !page.titles?.length) return status(page.links?'Open the Word link in the portal, then open Fold to download it.':'Open a topic with PDFs or a Word document, then refresh.');
+  if (!page.titles?.length && page.nativeDownload) return status('Use Download in the classroom. If a new tab opens, save the file there.');
+  if (!page.subject || !page.topic || !page.titles?.length) return status(page.links?'Open a document link in the portal, then open Fold.':'Open a topic with PDFs, Word files or presentations, then refresh.');
   for (const title of page.titles) {
     const label=document.createElement('label'), box=document.createElement('input');
     label.style.setProperty('--delay',Math.min(5,$('files').childElementCount)*22+'ms');
@@ -67,7 +69,7 @@ async function load(initial=false) {
     $('files').append(label);
   }
   $('list').hidden=false;
-  status(page.links?'Open Word links once in the portal to include them here.':'Keep this topic open until downloads finish.');
+  status(page.links?'Open document links once in the portal to include them here.':'Keep this topic open until downloads finish.');
   update();
 }
 function fileTitle(name) {
@@ -113,6 +115,14 @@ function toggleGuide(open) {
   $('help').focus({preventScroll:true});
 }
 $('help').onclick = () => toggleGuide($('guide').hidden);
+try {
+  if (!localStorage.getItem('guideSeen')) {
+    localStorage.setItem('guideSeen', '1');
+    toggleGuide(true);
+  }
+} catch {
+  // A profile that blocks local storage can still open the guide manually.
+}
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !$('guide').hidden) {
     event.preventDefault();

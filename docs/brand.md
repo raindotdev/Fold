@@ -4,7 +4,7 @@
 
 Use the [vector F](icon.svg) on the cobalt square (#164BFF). Keep its internal folds visible. Use the PNG sizes in the extension for the Chrome toolbar.
 
-The popup uses a neutral surface, fine dividers and a high-contrast action button. Course titles use 25px type, filenames 14px and supporting labels 12–13px. Fold looks for locally installed Zed family names and otherwise uses the bundled DM Sans variable font under the SIL Open Font License. No commercial font files are included.
+The popup uses a neutral surface, fine dividers and a high-contrast action button. Course titles use 25px type, filenames 14px and supporting labels 12–13px. Body text uses SF Pro Medium (500) where the system provides it. Fold bundles DM Sans as an offline fallback under the SIL Open Font License. No Apple font files are included.
 
 [Motion preview](preview.gif) · [Light appearance](list.png) · [Dark appearance](dark.png)
 
