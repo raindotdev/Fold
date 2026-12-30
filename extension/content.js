@@ -13,8 +13,7 @@
     const base = ext ? label.slice(0, -ext.length-1) : label;
     return base + suffix + (ext === type ? label.slice(base.length) : '.' + type);
   }
-  function viewerFile() {
-    const viewer = document.querySelector(back)?.closest('.clv2__viewer');
+  function viewerFile(viewer = document.querySelector(back)?.closest('.clv2__viewer')) {
     const label = normalize(viewer?.querySelector('header h2')?.innerText || '');
     if (!label) return;
     const position = viewer.querySelector('.clv2__viewer-count')?.innerText.match(/^(\d+)\s*\/\s*(\d+)$/);
@@ -34,10 +33,13 @@
       return {...item, url:link.href, type:fileType(link.href)};
     return {...item, type:'pdf', body};
   }
-  function scan() {
-    const crumbs = document.querySelector('nav[aria-label="Breadcrumb"]')?.innerText
+  function classroom() {
+    const [,subject,topic] = document.querySelector('nav[aria-label="Breadcrumb"]')?.innerText
       .split(/\n/).map(normalize).filter(Boolean) || [];
-    const [,subject,topic] = crumbs;
+    return {subject,topic};
+  }
+  function scan() {
+    const {subject,topic} = classroom();
     const current = viewerFile();
     if (current?.type && current.index && subject && topic)
       known.set(key(subject,topic,current.label,current.index),current.type);
@@ -124,6 +126,7 @@
   }
   async function handle(m) {
     if (m.type === 'scan') return summary();
+    if (m.type === 'viewerDownloadSource') return viewerDownloadSource(m.selection);
     if (m.type === 'currentOffice') {
       const page = scan(), doc = page.current;
       if (blocked() || !doc?.url || filename(doc.label,doc.type) !== m.title || page.subject !== m.subject || page.topic !== m.topic)
@@ -155,6 +158,128 @@
   });
   viewerObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','title']});
   if (document.querySelector(back)) scan();
+
+  let viewerSelection, navigation, selectionId = 0;
+  function currentViewer() {
+    const element = document.querySelector(back)?.closest('.clv2__viewer');
+    if (!element) return;
+    const {subject,topic} = classroom(), file = viewerFile(element);
+    if (!file?.type || !subject || !topic) return;
+    return {element,file,subject,key:JSON.stringify([location.pathname,subject,topic,file.label,file.index])};
+  }
+  function sameViewer(a,b) {
+    return a && b && a.element === b.element && a.key === b.key;
+  }
+  function pdfCanvases(file) {
+    return [...file?.body?.querySelectorAll('canvas') || []];
+  }
+  function viewerDownloadSource(id) {
+    const current = currentViewer(), selected = viewerSelection;
+    if (navigation || !sameViewer(selected,current) || selected.id !== id || blocked())
+      stop('This file is no longer available to download.');
+    const {file,subject} = current;
+    let url = file.url;
+    if (url && url === selected.previousURL) stop('Waiting for the current document.');
+    if (!url && file.type === 'pdf' && selected.started !== undefined && !selected.pdfAmbiguous) {
+      // The portal renders PDFs into canvases without exposing their source in the DOM.
+      const resources = performance.getEntriesByType('resource').filter(entry =>
+        entry.startTime >= selected.started && entry.initiatorType === 'fetch' && entry.name.startsWith(cdnOrigin + '/'));
+      const pdfs = resources.filter(entry => allowedPDF(entry.name) && [200,206].includes(entry.responseStatus));
+      const urls = new Set(pdfs.map(entry => entry.name));
+      if (resources.some(entry => entry.responseStatus >= 400) || urls.size !== 1 ||
+          !pdfCanvases(file).some(canvas => !selected.previousCanvases.has(canvas) && canvas.width && canvas.height) ||
+          pdfs.some(entry => performance.now() - entry.responseEnd < 1000))
+        stop('Fold could not verify this PDF.');
+      [url] = urls;
+    }
+    if (!url) stop('Fold could not verify this file.');
+    return {url,subject,title:filename(file.label,file.type)};
+  }
+  function installViewerDownload() {
+    const toolbar = document.createElement('div');
+    toolbar.className = 'fold-viewer-download';
+    const button = document.createElement('button');
+    button.type = 'button';
+    const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('viewBox','0 0 24 24');
+    icon.setAttribute('aria-hidden','true');
+    const path = document.createElementNS(icon.namespaceURI,'path');
+    path.setAttribute('d','M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4');
+    icon.append(path);
+    const label = document.createElement('span');
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    button.append(icon,label);
+    toolbar.append(status,button);
+    let pending = false, frame, timer;
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function update() {
+      frame = undefined;
+      clearTimeout(timer);
+      const current = currentViewer();
+      if (!current) {
+        viewerSelection = undefined;
+        toolbar.remove();
+        return;
+      }
+      if (!sameViewer(viewerSelection,current)) {
+        const mark = navigation && performance.now() - navigation.started < 2000 ? navigation : undefined;
+        viewerSelection = {...current,...mark,id:++selectionId};
+        navigation = undefined;
+        status.textContent = '';
+      }
+      if (toolbar.nextElementSibling !== current.element) current.element.before(toolbar);
+      const type = current.file.type.toUpperCase();
+      const text = pending ? 'Saving…' : `Download ${type}`;
+      if (label.textContent !== text) label.textContent = text;
+      let ready = false;
+      try { ready = !!viewerDownloadSource(viewerSelection.id); } catch {}
+      const disabled = String(pending || !ready);
+      if (button.getAttribute('aria-disabled') !== disabled) button.setAttribute('aria-disabled',disabled);
+      if ((!ready && viewerSelection.started !== undefined && performance.now() - viewerSelection.started < 45000) || navigation)
+        timer = setTimeout(() => { if (navigation && performance.now() - navigation.started >= 2000) navigation = undefined; schedule(); },250);
+    }
+    function markNavigation(event) {
+      if (!event.isTrusted) return;
+      const row = event.target.closest?.(rows);
+      if (event.type === 'keydown' && (!row || event.repeat || !['Enter',' '].includes(event.key))) return;
+      if (!row) {
+        const control = event.target.closest?.('button');
+        if (!control?.closest('.clv2__viewer') || !/\b(prev(?:ious)?|next)\b/i.test(
+          `${control.getAttribute('aria-label') || ''} ${control.textContent}`)) return;
+      }
+      const previous = currentViewer()?.file;
+      const previousCanvases = new Set(pdfCanvases(previous));
+      const pdfAmbiguous = !!navigation || (previous?.type === 'pdf' &&
+        ![...previousCanvases].some(canvas => canvas.width && canvas.height));
+      if (viewerSelection) viewerSelection.started = undefined;
+      navigation = {started:performance.now(),previousURL:previous?.url,previousCanvases,pdfAmbiguous};
+      schedule();
+    }
+    document.addEventListener('click',markNavigation,true);
+    document.addEventListener('keydown',markNavigation,true);
+    button.addEventListener('click', async event => {
+      if (!event.isTrusted || pending || button.getAttribute('aria-disabled') === 'true') return;
+      const selection = viewerSelection.id;
+      pending = true;
+      status.textContent = '';
+      schedule();
+      const result = await chrome.runtime.sendMessage({type:'downloadViewer',selection}).catch(() => null);
+      pending = false;
+      if (viewerSelection?.id === selection) status.textContent = result?.ok ? 'Saved to Downloads' :
+        (result?.error || 'Download failed. Try again.');
+      schedule();
+    });
+    new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,
+      attributeFilter:['src','title','href','width','height']});
+    new PerformanceObserver(list => {
+      if (viewerSelection && list.getEntries().some(entry => entry.name.startsWith(cdnOrigin + '/'))) schedule();
+    }).observe({entryTypes:['resource']});
+    schedule();
+  }
+  installViewerDownload();
   chrome.runtime.onMessage.addListener((m,s,reply) => {
     handle(m).then(reply, e => reply({error:e.message}));
     return true;

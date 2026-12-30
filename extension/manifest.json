@@ -9,6 +9,7 @@
   "background": {"service_worker": "background.js"},
   "content_scripts": [{
     "matches": ["https://elearning.paruluniversity.ac.in/*"],
-    "js": ["rules.js", "content.js"]
+    "js": ["rules.js", "content.js"],
+    "css": ["viewer-download.css"]
   }]
 }

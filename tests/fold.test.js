@@ -8,9 +8,11 @@ const read = file => readFileSync(new URL('../extension/' + file, import.meta.ur
 
 function fixture({ viewer = false, denied = false } = {}) {
   const events = [], downloads = [], delays = [];
+  let receive;
   const job = { subject: 'A/B', topic: 'Lab', titles: ['One.pdf', 'Two.pdf'], done: 0 };
   const chrome = {
-    runtime: { onMessage: { addListener() {} } },
+    runtime: { getURL: file => 'chrome-extension://fold/' + file,
+      getPlatformInfo() {}, onMessage: { addListener(handler) { receive = handler; } } },
     action: { setBadgeText() {}, setBadgeBackgroundColor() {} },
     tabs: {
       async sendMessage(_, message) {
@@ -33,7 +35,7 @@ function fixture({ viewer = false, denied = false } = {}) {
     setTimeout(fn, ms) { delays.push(ms); setImmediate(fn); },
   });
   vm.runInContext(read('rules.js') + '\n' + read('background.js'), context);
-  return { context, events, downloads, delays, job };
+  return { context, events, downloads, delays, job, receive };
 }
 
 test('Fold limits permissions, file addresses and paths', () => {
@@ -71,6 +73,9 @@ test('Fold recognizes PDF display names without file extensions in the topic and
     chrome: { runtime: { onMessage: { addListener: listener => { reply = listener; } } } },
     document: {
       body: {},
+      createElement: () => ({append() {}, setAttribute() {}, addEventListener() {}}),
+      createElementNS: () => ({append() {}, setAttribute() {}}),
+      addEventListener() {},
       querySelector: selector => ({
         'nav[aria-label="Breadcrumb"]': { innerText: 'Subjects\nMAD\nPPTs' },
         'button[aria-label^="Back to topic"]': viewerOpen ? back : null,
@@ -79,7 +84,9 @@ test('Fold recognizes PDF display names without file extensions in the topic and
         : selector === 'h2' && viewerOpen ? [heading] : [],
     },
     location: { pathname: '/classrooms/test/student' },
+    requestAnimationFrame() {},
     MutationObserver: class { observe() {} },
+    PerformanceObserver: class { observe() {} },
   });
   vm.runInContext(read('rules.js') + '\n' + read('content.js'), context);
   const scan = () => new Promise(resolve => reply({ type: 'scan' }, {}, resolve));
@@ -176,6 +183,25 @@ test('Word viewer saves the original without reopening an external viewer', asyn
   assert.equal(job.done,1);
   assert.equal(downloads[0].filename,'Uni/A_B/Worksheet.docx');
   await assert.rejects(c.save(cdn+'x.pdf','Uni/Test/x.docx'));
+});
+
+test('In-page downloads resolve the selected viewer in the sender tab and never navigate', async () => {
+  const {context, downloads, receive} = fixture();
+  const calls = [];
+  context.chrome.tabs.sendMessage = async (tab, message) => {
+    calls.push([tab, message.type, message.selection]);
+    return {url:cdn+'unit.pdf', title:'Unit 2.pdf', subject:'Math'};
+  };
+  const sender = {url:'https://elearning.paruluniversity.ac.in/classrooms/test/student', tab:{id:17}, frameId:0};
+  const message = {type:'downloadViewer', selection:2};
+  assert.equal(receive(message, {...sender, frameId:1}, () => assert.fail()), undefined);
+  assert.equal(receive(message, {...sender, url:'https://example.org'}, () => assert.fail()), undefined);
+  const answer = await new Promise((resolve, reject) => {
+    if (receive(message, sender, resolve) !== true) reject(Error('No in-page download handler'));
+  });
+  assert.equal(answer.ok, true);
+  assert.deepEqual(calls, [[17, 'viewerDownloadSource', 2]]);
+  assert.equal(downloads[0].filename, 'Uni/Math/Unit 2.pdf');
 });
 
 test('The guide opens once per profile and stays available on demand', () => {

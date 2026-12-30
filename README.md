@@ -19,6 +19,10 @@ Use a current desktop version of Chrome, Edge or Brave that allows unpacked exte
 
 ## Use Fold
 
+To save the file you’re viewing, click **Download PDF**, **Download DOCX**, or the matching file-type button above the viewer. Fold saves the original in `Downloads/Uni/` without leaving the viewer. The button stays disabled if Fold can’t verify the file.
+
+To download several files:
+
 1. Sign in to [Parul eLearning](https://elearning.paruluniversity.ac.in/) in the same browser. Under **My classrooms**, choose a subject and open a **Classwork** topic.
 2. Click Fold in the toolbar. On first launch, choose **Done** to close the guide. You can reopen it with **How to use**.
 3. Select the files you want or click **Select all**, then click the download button. Keep the topic open until Fold finishes. Look under `Uni` in your browser’s download folder for a folder named after the subject.

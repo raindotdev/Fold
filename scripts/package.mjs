@@ -7,7 +7,7 @@ const { version } = JSON.parse(readFileSync('extension/manifest.json'));
 if (version !== JSON.parse(readFileSync('package.json')).version) throw new Error('Package and manifest versions differ.');
 const files = [
   'manifest.json', '16.png', '32.png', '48.png', '128.png', 'DMSans.ttf', 'OFL.txt',
-  'popup.html', 'popup.css', 'popup.js', 'background.js', 'content.js', 'rules.js',
+  'popup.html', 'popup.css', 'popup.js', 'background.js', 'content.js', 'rules.js', 'viewer-download.css',
 ];
 mkdirSync('dist', { recursive: true });
 
