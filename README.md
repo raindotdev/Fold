@@ -25,8 +25,7 @@ Use a current desktop version of Chrome, Edge or Brave that allows unpacked exte
 
 Open items labeled **Link** once in the portal so Fold can recognize them. For items labeled **Download**, use the portal’s own button. If the portal has no file URL, Fold reports the missing item and continues the batch.
 
-## Brand kit
-
+## ui overview
 ![Fold wordmark and folded F logo in cobalt blue](store/chromium/marquee.png)
 
 | Light mode · File selection | Dark mode | Word viewer |
