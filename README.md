@@ -6,16 +6,24 @@ Save PDFs, Word documents and PowerPoint presentations from your Parul Universit
 
 Coming soon to the Chrome Web Store
 
-## Install
+## Install Fold
 
-1. Download and extract the Chromium ZIP into a folder you’ll keep.
-2. Open your browser’s **Extensions** page, such as `chrome://extensions`, `edge://extensions` or `brave://extensions`.
-3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted folder containing `manifest.json`.
-4. Disable older copies of Fold, pin the new one and refresh your classroom tab. The guide opens on first launch. Choose **Done** to start or **How to use** to see it again.
+Use a current desktop version of Chrome, Edge or Brave that allows unpacked extensions. Fold does not support mobile browsers, Safari or Firefox.
 
-Use a current desktop Chromium browser that permits unpacked extensions. Sign in to Parul eLearning separately on each device. The ZIP does not install in mobile Chrome, Safari or Firefox.
+1. [Download the Chromium ZIP](https://github.com/raindotdev/Fold/releases/download/v4.5.0/Fold-v4.5.0-Chromium.zip) and extract it to a folder you’ll keep. Check that the folder contains `manifest.json`.
+2. Open your browser’s **Extensions** page: `chrome://extensions`, `edge://extensions` or `brave://extensions`.
+3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted folder, not the ZIP. The **Fold • Parul University** card appears once the extension is loaded.
+4. Disable any older copy of Fold, pin the new copy to the toolbar, and reload any open Parul eLearning tabs.
 
-Open documents labeled **Link** once in the portal so Fold can recognize them. Items labeled **Download** use the portal’s own button. If the portal has no file URL, Fold lists the missing item and continues the batch.
+![Chromium Extensions page with Developer mode on, the Load unpacked button visible, and Fold 4.5.0 installed](docs/install-chromium.png)
+
+## Use Fold
+
+1. Sign in to [Parul eLearning](https://elearning.paruluniversity.ac.in/) in the same browser. Under **My classrooms**, choose a subject and open a **Classwork** topic.
+2. Click Fold in the toolbar. On first launch, choose **Done** to close the guide. You can reopen it with **How to use**.
+3. Select the files you want or click **Select all**, then click the download button. Keep the topic open until Fold finishes. Look under `Uni` in your browser’s download folder for a folder named after the subject.
+
+Open items labeled **Link** once in the portal so Fold can recognize them. For items labeled **Download**, use the portal’s own button. If the portal has no file URL, Fold reports the missing item and continues the batch.
 
 ## Brand kit
 
